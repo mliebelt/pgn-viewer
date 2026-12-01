@@ -292,7 +292,7 @@ examples["1057"] = {
     desc: "The same game in beyer style",
     html: "<div id=\"b1\" style=\"width: 500px\"><\/div>",
     name: "Beyer Style",
-    jsStr: "var pgn = [''1. e4 e5 2. Nf3 Nc6  3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5 6.d4 exd4 7.O-O d3 8.Qb3 Qf6 9.e5 Qg6 10.Re1 Nge7 11.Ba3 b5 12.Qxb5 Rb8 13.Qa4 Bb6 14.Nbd2 Bb7 15.Ne4 Qf5 16.Bxd3 Qh5 { now the whole idea unfolds } 17.Nf6+ gxf6 18.exf6 Rg8 19.Rad1!  Qxf3? 20.Rxe7+! Nxe7 21.Qxd7+ Kxd7 22.Bf5+ Ke8 23.Bd7+ Kf8 24. Bxe7# 1-0']\n.join(\" \");\npgnv = PGNV.pgnView('b1', {pgn: pgn, theme: 'beyer'});",
+    jsStr: "var pgn = ['1. e4 e5 2. Nf3 Nc6  3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5 6.d4 exd4 7.O-O d3 8.Qb3 Qf6 9.e5 Qg6 10.Re1 Nge7 11.Ba3 b5 12.Qxb5 Rb8 13.Qa4 Bb6 14.Nbd2 Bb7 15.Ne4 Qf5 16.Bxd3 Qh5 { now the whole idea unfolds } 17.Nf6+ gxf6 18.exf6 Rg8 19.Rad1!  Qxf3? 20.Rxe7+! Nxe7 21.Qxd7+ Kxd7 22.Bf5+ Ke8 23.Bd7+ Kf8 24. Bxe7# 1-0']\n.join(\" \");\npgnv = PGNV.pgnView('b1', {pgn: pgn, theme: 'beyer'});",
     jsFn: function() {
         var pgn = ['1. e4 e5 2. Nf3 Nc6  3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5 6.d4 exd4 7.O-O d3 8.Qb3 Qf6 9.e5 Qg6 10.Re1 Nge7 11.Ba3 b5 12.Qxb5 Rb8 13.Qa4 Bb6 14.Nbd2 Bb7 15.Ne4 Qf5 16.Bxd3 Qh5 { now the whole idea unfolds } 17.Nf6+ gxf6 18.exf6 Rg8 19.Rad1!  Qxf3? 20.Rxe7+! Nxe7 21.Qxd7+ Kxd7 22.Bf5+ Ke8 23.Bd7+ Kf8 24. Bxe7# 1-0'].join(" ");
         pgnv = PGNV.pgnView("b1", {pgn: pgn, theme: 'beyer'});
@@ -331,7 +331,7 @@ examples["1100"] = {
 examples["1101"] = {
     desc: "3 short chess games to demonstrate selection between games.",
     html: "<div id=\"b1\" style=\"width: 360px\"><\/div>",
-    name: "Short game",
+    name: "Many games",
     jsStr: "var pgn = ['[White \"Me\"][Black \"You\"] 1. e4 e5 2. Nf3 Nc6  3.Bc4 Bc5 4.b4 Bxb4\\n\\n[White \"You\"][Black \"Magnus\"] d4 Nf6 c4 e6 Nf3 Be7 g3\\n\\n[White \"Magnus\"][Black \"Me\"] e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 a3 '].join(\" \");\n" +
         "        pgnv = PGNV.pgnView(\"b1\", {pgn: pgn, manyGames: true});",
     jsFn: function() {
@@ -354,7 +354,7 @@ examples["1104"] = {
 examples["1107"] = {
     desc: "Here a game with a lot of variations, sometimes two or more levels deep. This is part of my opening repertoire as white.",
     html: "<div id=\"b1\" style=\"width: 360px\"><\/div>",
-    name: "Variations in Moves",
+    name: "Game with comments",
     jsStr: "var pgn = '1. e4 e5 {the standard open game} 2. d4 {tries to open as early as possible} d6? {that is a bad idea now ...} 3. dxe5 {and now black should not take back, to not loose casteling option}'\nPGNV.pgnView('b1', {pgn: pgn});",
     jsFn: function() {
         var pgn = '1. e4 e5 {the standard open game} 2. d4 {tries to open as early as possible} d6? {that is a bad idea now ...} 3. dxe5 {and now black should not take back, to not loose casteling option}'
@@ -365,7 +365,7 @@ examples["1107"] = {
 examples["1110"] = {
     desc: "Here a game with a lot of variations, some two or more levels deep.",
     html: "<div id=\"b1\" style=\"width: 360px\"><\/div>",
-    name: "Variations in Moves",
+    name: "Game with variations",
     jsStr: "var pgn = '1. e4 e5 ( 1... c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 ( 5... e5 6. Ndb5 a6 7. Na3 b5 8. Nd5 Nxe4 { This is a wild variation } ) 6. Be3 e6 ) 2. Nf3 ( 2. f4 exf4 3. Nf3 g5 ( 3... Nf6 4. e5 Nh5 ) ( 3... Be7 4. Bc4 Bh4+ 5. Kf1 ) 4. h4 ) Nc6 3. Bb5 a6 4. Ba4'\nPGNV.pgnView('b1', {pgn: pgn});",
     jsFn: function() {
         var pgn = '1. e4 e5 ( 1... c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 ( 5... e5 6. Ndb5 a6 7. Na3 b5 8. Nd5 Nxe4 { This is a wild variation } ) 6. Be3 e6 ) 2. Nf3 ( 2. f4 exf4 3. Nf3 g5 ( 3... Nf6 4. e5 Nh5 ) ( 3... Be7 4. Bc4 Bh4+ 5. Kf1 ) 4. h4 ) Nc6 3. Bb5 a6 4. Ba4'
@@ -376,7 +376,7 @@ examples["1110"] = {
 examples["1114"] = {
     desc: "The game is shown in inline notation, compare with the list notation below.",
     html: "<div id=\"b1\" style=\"width: 360px\"><\/div>",
-    name: "Variations in Moves",
+    name: "Inline notation",
     jsStr: "var pgn = '1. e4 e5 ( 1... c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 ( 5... e5 6. Ndb5 a6 7. Na3 b5 8. Nd5 Nxe4 { This is a wild variation } ) 6. Be3 e6 ) 2. Nf3 ( 2. f4 exf4 3. Nf3 g5 ( 3... Nf6 4. e5 Nh5 ) ( 3... Be7 4. Bc4 Bh4+ 5. Kf1 ) 4. h4 ) Nc6 3. Bb5 a6 4. Ba4'\nPGNV.pgnView('b1', {pgn: pgn});",
     jsFn: function() {
         var pgn = '1. e4 e5 ( 1... c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 ( 5... e5 6. Ndb5 a6 7. Na3 b5 8. Nd5 Nxe4 { This is a wild variation } ) 6. Be3 e6 ) 2. Nf3 ( 2. f4 exf4 3. Nf3 g5 ( 3... Nf6 4. e5 Nh5 ) ( 3... Be7 4. Bc4 Bh4+ 5. Kf1 ) 4. h4 ) Nc6 3. Bb5 a6 4. Ba4'
@@ -387,7 +387,7 @@ examples["1114"] = {
 examples["1118"] = {
     desc: "The game is shown in list notation, compare with the inline notation above.",
     html: "<div id=\"b1\" style=\"width: 360px\"><\/div>",
-    name: "Variations in Moves",
+    name: "List notation",
     jsStr: "var pgn = '1. e4 e5 ( 1... c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 ( 5... e5 6. Ndb5 a6 7. Na3 b5 8. Nd5 Nxe4 { This is a wild variation } ) 6. Be3 e6 ) 2. Nf3 ( 2. f4 exf4 3. Nf3 g5 ( 3... Nf6 4. e5 Nh5 ) ( 3... Be7 4. Bc4 Bh4+ 5. Kf1 ) 4. h4 ) Nc6 3. Bb5 a6 4. Ba4'\nPGNV.pgnView('b1', {pgn: pgn, notationLayout: 'list'});",
     jsFn: function() {
         var pgn = '1. e4 e5 ( 1... c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 ( 5... e5 6. Ndb5 a6 7. Na3 b5 8. Nd5 Nxe4 { This is a wild variation } ) 6. Be3 e6 ) 2. Nf3 ( 2. f4 exf4 3. Nf3 g5 ( 3... Nf6 4. e5 Nh5 ) ( 3... Be7 4. Bc4 Bh4+ 5. Kf1 ) 4. h4 ) Nc6 3. Bb5 a6 4. Ba4'
@@ -398,7 +398,7 @@ examples["1118"] = {
 examples["1121"] = {
     desc: "The game is shown in long notation, compare with the default short notation above.",
     html: "<div id=\"b1\" style=\"width: 360px\"><\/div>",
-    name: "Variations in Moves",
+    name: "Long notation",
     jsStr: "var pgn = '1. e4 e5 ( 1... c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 ( 5... e5 6. Ndb5 a6 7. Na3 b5 8. Nd5 Nxe4 { This is a wild variation } ) 6. Be3 e6 ) 2. Nf3 ( 2. f4 exf4 3. Nf3 g5 ( 3... Nf6 4. e5 Nh5 ) ( 3... Be7 4. Bc4 Bh4+ 5. Kf1 ) 4. h4 ) Nc6 3. Bb5 a6 4. Ba4'\nPGNV.pgnView('b1', {pgn: pgn, notation: 'long'});",
     jsFn: function() {
         var pgn = '1. e4 e5 ( 1... c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 ( 5... e5 6. Ndb5 a6 7. Na3 b5 8. Nd5 Nxe4 { This is a wild variation } ) 6. Be3 e6 ) 2. Nf3 ( 2. f4 exf4 3. Nf3 g5 ( 3... Nf6 4. e5 Nh5 ) ( 3... Be7 4. Bc4 Bh4+ 5. Kf1 ) 4. h4 ) Nc6 3. Bb5 a6 4. Ba4'
@@ -430,7 +430,7 @@ examples["1127"] = {
     html: '<div id="b1" style="width: 360px"><\/div>' +
         '<div id="b2" style="width: 360px"></div>' +
         '<div id="b3" style="width: 360px"></div>',
-    name: "Variations in Moves",
+    name: "Internationalization (en, de, fr)",
     jsStr: "var pgn = '1. e4 e5 ( 1... c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 ( 5... e5 6. Ndb5 a6 7. Na3 b5 8. Nd5 Nxe4 { This is a wild variation } ) 6. Be3 e6 ) 2. Nf3 ( 2. f4 exf4 3. Nf3 g5 ( 3... Nf6 4. e5 Nh5 ) ( 3... Be7 4. Bc4 Bh4+ 5. Kf1 ) 4. h4 ) Nc6 3. Bb5 a6 4. Ba4'\nPGNV.pgnView('b1', {pgn: pgn});\nPGNV.pgnView('b2', {pgn: pgn, locale: 'de'});\nPGNV.pgnView('b3', {pgn: pgn, locale: 'fr'});",
     jsFn: function() {
         var pgn = '1. e4 e5 ( 1... c5 2. Nf3 d6 3. d4 cxd4 4. Nxd4 Nf6 5. Nc3 a6 ( 5... e5 6. Ndb5 a6 7. Na3 b5 8. Nd5 Nxe4 { This is a wild variation } ) 6. Be3 e6 ) 2. Nf3 ( 2. f4 exf4 3. Nf3 g5 ( 3... Nf6 4. e5 Nh5 ) ( 3... Be7 4. Bc4 Bh4+ 5. Kf1 ) 4. h4 ) Nc6 3. Bb5 a6 4. Ba4'
@@ -445,7 +445,7 @@ examples["1130"] = {
     html: '<div id="board" style="width: 250px; float: left; margin-right: 10px"><\/div>\n' +
         '<div id="board1" style="width: 250px; float: left; margin-right: 10px"></div>\n' +
         '<div id="board2" style="width: 250px; float: left"></div>',
-    name: "Variations in Moves",
+    name: "Timer",
     jsStr: "var pgn = \"1. e4 e5 2. Nf3 Nc6  3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5 6.d4 exd4 7.O-O d3 8.Qb3 Qf6 9.e5 Qg6 10.Re1 Nge7 11.Ba3 b5 12.Qxb5 Rb8 13.Qa4 Bb6 14.Nbd2 Bb7 15.Ne4 Qf5 16.Bxd3 Qh5 { now the whole idea unfolds } 17.Nf6+ gxf6 18.exf6 Rg8 19.Rad1 Qxf3 20.Rxe7+ Nxe7 21.Qxd7+ Kxd7 22.Bf5+ Ke8 23.Bd7+ Kf8 24. Bxe7# 1-0\";\n" +
         "PGNV.pgnView(\"board\", {pgn: pgn,  timerTime: 200});\n" +
         "PGNV.pgnView(\"board1\", {pgn: pgn, timerTime: 1200});\n" +
@@ -472,7 +472,7 @@ examples["1134"] = {
 examples["1137"] = {
     desc: "Shows the result of the game in the PGN notation",
     html: '<div id="board2" style="width: 450px"></div>',
-    name: "Show FEN in text field",
+    name: "Show result",
     jsStr: "var pgn = \"1. f4 e6 g4 Qh4# 0-1\"\;\npgnv = PGNV.pgnView(\"board2\", {pgn: pgn, showResult: true});",
     jsFn: function() {
         var pgn = "1. f4 e6 g4 Qh4# 0-1";
@@ -564,9 +564,9 @@ examples["1202"] = {
 };
 
 examples["1203"] = {
-    desc: "Shows a game in default layout top in edit mode",
+    desc: "Shows a game in layout left in edit mode",
     html: '<div id="board2" style="width: 500px"></div>',
-    name: "Default layout top in edit mode",
+    name: "Layout left in edit mode",
     jsStr: "var pgn = \"1. e4 e5 2. Nf3 Nc6  ...  24. Bxe7# 1-0\"\;\npgnv = PGNV.pgnEdit(\"board2\", {pgn: pgn, layout: 'left'});",
     jsFn: function() {
         var pgn = "1. e4 e5 2. Nf3 Nc6  3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5 6.d4 exd4 7.O-O d3 8.Qb3 Qf6 9.e5 Qg6 10.Re1 Nge7 11.Ba3 b5 12.Qxb5 Rb8 13.Qa4 Bb6 14.Nbd2 Bb7 15.Ne4 Qf5 16.Bxd3 Qh5 { now the whole idea unfolds } 17.Nf6+ gxf6 18.exf6 Rg8 19.Rad1 Qxf3 20.Rxe7+ Nxe7 21.Qxd7+ Kxd7 22.Bf5+ Ke8 23.Bd7+ Kf8 24. Bxe7# 1-0";
@@ -577,7 +577,7 @@ examples["1203"] = {
 examples["1204"] = {
     desc: "Shows a game in layout bottom",
     html: '<div id="board2" style="width: 300px"></div>',
-    name: "Default layout top",
+    name: "Layout bottom",
     jsStr: "var pgn = \"1. e4 e5 2. Nf3 Nc6  ...  24. Bxe7# 1-0\"\;\npgnv = PGNV.pgnView(\"board2\", {pgn: pgn, layout: 'bottom'});",
     jsFn: function() {
         var pgn = "1. e4 e5 2. Nf3 Nc6  3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5 6.d4 exd4 7.O-O d3 8.Qb3 Qf6 9.e5 Qg6 10.Re1 Nge7 11.Ba3 b5 12.Qxb5 Rb8 13.Qa4 Bb6 14.Nbd2 Bb7 15.Ne4 Qf5 16.Bxd3 Qh5 { now the whole idea unfolds } 17.Nf6+ gxf6 18.exf6 Rg8 19.Rad1 Qxf3 20.Rxe7+ Nxe7 21.Qxd7+ Kxd7 22.Bf5+ Ke8 23.Bd7+ Kf8 24. Bxe7# 1-0";
@@ -599,7 +599,7 @@ examples["1205"] = {
 examples["1206"] = {
     desc: "Shows how to change sizes depending on the layout",
     html: '<div id="board2" style="width: 700px"></div>',
-    name: "Layout sizes adjusted",
+    name: "Layout sizes: board size in layout left",
     jsStr: "var pgn = \"1. e4 e5 2. Nf3 Nc6  ...  24. Bxe7# 1-0\"\;\npgnv = PGNV.pgnView(\"board2\", {pgn: pgn, layout: 'left', boardSize: '200px'});",
     jsFn: function() {
         var pgn = "1. e4 e5 2. Nf3 Nc6  3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5 6.d4 exd4 7.O-O d3 8.Qb3 Qf6 9.e5 Qg6 10.Re1 Nge7 11.Ba3 b5 12.Qxb5 Rb8 13.Qa4 Bb6 14.Nbd2 Bb7 15.Ne4 Qf5 16.Bxd3 Qh5 { now the whole idea unfolds } 17.Nf6+ gxf6 18.exf6 Rg8 19.Rad1 Qxf3 20.Rxe7+ Nxe7 21.Qxd7+ Kxd7 22.Bf5+ Ke8 23.Bd7+ Kf8 24. Bxe7# 1-0";
@@ -610,7 +610,7 @@ examples["1206"] = {
 examples["1207"] = {
     desc: "Shows how to change sizes depending on the layout. Here moves height (relevant for top / bottom layouts).",
     html: '<div id="board2" style="width: 500px"></div>',
-    name: "Layout sizes adjusted",
+    name: "Layout sizes: moves height in layout top",
     jsStr: "var pgn = \"1. e4 e5 2. Nf3 Nc6  ...  24. Bxe7# 1-0\"\;\npgnv = PGNV.pgnView(\"board2\", {pgn: pgn, layout: 'top', movesHeight: '400px'});",
     jsFn: function() {
         var pgn = "1. e4 e5 2. Nf3 Nc6  3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5 6.d4 exd4 7.O-O d3 8.Qb3 Qf6 9.e5 Qg6 10.Re1 Nge7 11.Ba3 b5 12.Qxb5 Rb8 13.Qa4 Bb6 14.Nbd2 Bb7 15.Ne4 Qf5 16.Bxd3 Qh5 { now the whole idea unfolds } 17.Nf6+ gxf6 18.exf6 Rg8 19.Rad1 Qxf3 20.Rxe7+ Nxe7 21.Qxd7+ Kxd7 22.Bf5+ Ke8 23.Bd7+ Kf8 24. Bxe7# 1-0";
@@ -621,11 +621,11 @@ examples["1207"] = {
 examples["1208"] = {
     desc: "Shows a change in layout with headers shown.",
     html: '<div id="board2" style="width: 500px"></div>',
-    name: "Layout sizes adjusted",
-    jsStr: "var pgn = '[White \"Anderssen\"] [Black \"Dufresne\"] 1. e4 e5 2. Nf3 Nc6  ...  24. Bxe7# 1-0';\npgnv = PGNV.pgnView(\"board2\", {pgn: pgn, layout: 'left'});",
+    name: "Layout with headers",
+    jsStr: "var pgn = '[White \"Anderssen\"] [Black \"Dufresne\"] 1. e4 e5 2. Nf3 Nc6  ...  24. Bxe7# 1-0';\npgnv = PGNV.pgnView(\"board2\", {pgn: pgn, layout: 'left', headers: true});",
     jsFn: function() {
         var pgn = "[White \"Anderssen\"] [Black \"Dufresne\"] 1. e4 e5 2. Nf3 Nc6  3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5 6.d4 exd4 7.O-O d3 8.Qb3 Qf6 9.e5 Qg6 10.Re1 Nge7 11.Ba3 b5 12.Qxb5 Rb8 13.Qa4 Bb6 14.Nbd2 Bb7 15.Ne4 Qf5 16.Bxd3 Qh5 { now the whole idea unfolds } 17.Nf6+ gxf6 18.exf6 Rg8 19.Rad1 Qxf3 20.Rxe7+ Nxe7 21.Qxd7+ Kxd7 22.Bf5+ Ke8 23.Bd7+ Kf8 24. Bxe7# 1-0";
-        pgnv = PGNV.pgnView("board2", {pgn: pgn, layout: 'left'});
+        pgnv = PGNV.pgnView("board2", {pgn: pgn, layout: 'left', headers: true});
     }
 };
 
