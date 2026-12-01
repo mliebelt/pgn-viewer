@@ -310,7 +310,12 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
    * @param san the san formatted move to play
    */
   function manualMove(san: string) {
-    const m = chess.move(san);
+    let m;
+    try {
+      m = chess.move(san); // chess.js 1.x throws for an illegal move (0.x returned null)
+    } catch (e) {
+      return;
+    }
     if (m === null) return;
     chess.undo();
     onSnapEnd(m.from, m.to, null);
@@ -441,7 +446,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
               dests: possibleMoves(move.fen),
               showDests: true,
             }),
-            check: chess.in_check(),
+            check: chess.inCheck(),
           });
         }
         updateUI(that.currentMove);
@@ -901,7 +906,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
           free: false,
         }),
         turnColor: toMove,
-        check: chess.in_check(),
+        check: chess.inCheck(),
       });
     }
 
@@ -919,7 +924,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
       that.board.set({
         movable: Object.assign({}, { dests: dests }, { color: toMove, showDests: true, free: false }),
         turnColor: toMove,
-        check: chess.in_check(),
+        check: chess.inCheck(),
       });
     }
 
@@ -1351,7 +1356,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
           showDests: true,
         }),
         turnColor: col,
-        check: chess.in_check(),
+        check: chess.inCheck(),
       });
       if (next) {
         fillComment(next);
@@ -1362,7 +1367,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
       that.board.set({
         movable: Object.assign({}, that.board.state.movable, { color: col }),
         turnColor: col,
-        check: chess.in_check(),
+        check: chess.inCheck(),
       });
     }
     let fenView: HTMLTextAreaElement = document.getElementById(id("fenId")) as HTMLTextAreaElement;
