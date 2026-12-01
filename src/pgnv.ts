@@ -221,6 +221,38 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
     return null;
   }
 
+  /**
+   * #779 Sets the game comment of the current game (an empty text removes it), and shows it before the first move.
+   * The game comment is written by `writePgn` before the first move: `{comment} 1. e4`.
+   */
+  function setGameComment(text: string) {
+    const game = that.mypgn.getGames()?.[that.mypgn.currentGameIndex];
+    if (!game) return;
+    if (text) {
+      game.gameComment = Object.assign({}, game.gameComment, { comment: text });
+    } else if (game.gameComment) {
+      delete game.gameComment.comment;
+      if (Object.keys(game.gameComment).length === 0) {
+        game.gameComment = undefined;
+      }
+    }
+    const movesDiv = document.getElementById(id("movesId"));
+    if (!movesDiv) return;
+    movesDiv.querySelector(":scope > .gameComment")?.remove();
+    const span = generateCommentSpan(text, "moveComment gameComment");
+    if (span) {
+      movesDiv.insertBefore(span, movesDiv.firstChild);
+    }
+  }
+
+  /** #779 Shows the game comment in the comment field (edit mode, start position without selected move). */
+  function fillGameComment() {
+    const tac = document.querySelector("#" + boardId + " textarea.comment") as HTMLTextAreaElement;
+    if (tac) {
+      tac.value = that.mypgn.getGameComment()?.comment || "";
+    }
+  }
+
   function createFiller(span: HTMLElement) {
     const filler = createEle("span", null, "move filler");
     filler.appendChild(document.createTextNode("... "));
@@ -310,7 +342,12 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
    * @param san the san formatted move to play
    */
   function manualMove(san: string) {
-    const m = chess.move(san);
+    let m;
+    try {
+      m = chess.move(san); // chess.js 1.x throws for an illegal move (0.x returned null)
+    } catch (e) {
+      return;
+    }
     if (m === null) return;
     chess.undo();
     onSnapEnd(m.from, m.to, null);
@@ -441,7 +478,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
               dests: possibleMoves(move.fen),
               showDests: true,
             }),
-            check: chess.in_check(),
+            check: chess.inCheck(),
           });
         }
         updateUI(that.currentMove);
@@ -901,7 +938,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
           free: false,
         }),
         turnColor: toMove,
-        check: chess.in_check(),
+        check: chess.inCheck(),
       });
     }
 
@@ -919,7 +956,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
       that.board.set({
         movable: Object.assign({}, { dests: dests }, { color: toMove, showDests: true, free: false }),
         turnColor: toMove,
-        check: chess.in_check(),
+        check: chess.inCheck(),
       });
     }
 
@@ -1351,10 +1388,12 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
           showDests: true,
         }),
         turnColor: col,
-        check: chess.in_check(),
+        check: chess.inCheck(),
       });
       if (next) {
         fillComment(next);
+      } else {
+        fillGameComment();
       }
     } else if (hasMode(PgnViewerMode.View)) {
       chess.load(myFen);
@@ -1362,7 +1401,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
       that.board.set({
         movable: Object.assign({}, that.board.state.movable, { color: col }),
         turnColor: col,
-        check: chess.in_check(),
+        check: chess.inCheck(),
       });
     }
     let fenView: HTMLTextAreaElement = document.getElementById(id("fenId")) as HTMLTextAreaElement;
@@ -1391,7 +1430,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
      */
     function handleGameComment(movesDiv: HTMLElement, gameComment: GameComment) {
       if (gameComment) {
-        appendCommentSpan(movesDiv, gameComment.comment, "moveComment");
+        appendCommentSpan(movesDiv, gameComment.comment, "moveComment gameComment");
       }
     }
 
@@ -1756,6 +1795,11 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
             return " " + tac.value + " ";
           }
 
+          // #779 Without a selected move (start position), the comment is the game comment.
+          if (that.currentMove === undefined || that.currentMove === null) {
+            setGameComment(tac.value.trim());
+            return;
+          }
           let text = commentText();
           let checkedElement = document.querySelector("#" + "comment" + id("buttonsId") + " :checked");
           let checked = checkedElement ? (checkedElement as HTMLTextAreaElement).value : "after";
@@ -1782,6 +1826,8 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
         for (let i = 0; i < rad.length; i++) {
           let cb = document.querySelector("#" + "comment" + id("buttonsId") + " ." + rad[i]) as HTMLInputElement;
           cb.onclick = function () {
+            // #779 Without a selected move the text is the game comment, Move/After do not apply.
+            if (that.currentMove === undefined || that.currentMove === null) return;
             const checked = (this as HTMLInputElement).value;
             let text;
             if (checked === "after") {
@@ -1792,6 +1838,9 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
             let btac = document.querySelector("#" + boardId + " textarea.comment") as HTMLTextAreaElement;
             btac.value = text;
           };
+        }
+        if (that.currentMove === undefined || that.currentMove === null) {
+          fillGameComment();
         }
       }
 
@@ -1906,7 +1955,6 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
     // console.log("Start computing layout")
     let _boardHeight = computeBoardSize();
     let _boardWidth = _boardHeight;
-    console.log("Board size: " + _boardWidth);
 
     if (hasMode(PgnViewerMode.Board)) {
       if (document.getElementById(id("colorMarkerId"))) {
@@ -1969,7 +2017,6 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
           divBoard.style.gridTemplateRows = `${_gamesHeight} auto minmax(0,${_movesHeight}px) minmax(auto,${_boardHeight}) auto`;
         }
         divBoard.style.gridTemplateColumns = _boardWidth;
-        console.log("Board width: ", _boardWidth);
       }
       recomputeCoordsFonts(that.boardConfig, document.getElementById(id("innerBoardId")));
     } else {
