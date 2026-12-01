@@ -7,9 +7,29 @@ I don't do "releases" in Github any more, please use `npm pack @mliebelt/pgn-vie
 
 ## Unknown version
 
+Not released yet. The release waits for more fixes from the browser check (decision of the author, 2026-12-01).
+
 ### Changed
 
+* [#771](https://github.com/mliebelt/pgn-viewer/issues/771) Updated `@mliebelt/pgn-reader` to 1.2.32: newer `pgn-parser` (1.4.20) and `pgn-writer` (1.1.0), and **chess.js 1.4 instead of 0.12** (bundled through the reader). Replaced `tsm` by `tsx` for the tests, removed unused `ts-node`, `npm audit fix`.
+* [#475](https://github.com/mliebelt/pgn-viewer/issues/475) Updated `@mliebelt/pgn-reader` to 1.2.33 (see Fixed).
+* CI runs on Node 22, 24 and 26 (Node 20 is end of life). Build gates for pull requests, Dependabot auto-merge only for verified patch updates. Dependency updates (webpack, webpack-cli, webpack-dev-server, `@types/node`, transitive dependencies).
+
 ### Fixed
+
+* [#353](https://github.com/mliebelt/pgn-viewer/issues/353) Setting `highlight: {lastMove: false}` is passed to Chessground (thx to @OguzOzkeroglu, #767).
+* [#475](https://github.com/mliebelt/pgn-viewer/issues/475) `getPgn().getGame(index)` returns the moves and the game comment of game `index`, not of the current game (fixed in pgn-reader 1.2.33, [pgn-reader#266](https://github.com/mliebelt/pgn-reader/issues/266)).
+* [#521](https://github.com/mliebelt/pgn-viewer/issues/521) Example `4_many-many-games-left.html` works again: corrected the data in `examples/pgn/newyork1924.pgn` (empty variations, a tag with unescaped quotes).
+* [#776](https://github.com/mliebelt/pgn-viewer/issues/776) Use the chess.js 1.x API: `TypeError: chess.in_check is not a function` when switching games and on every move (regression of the update to chess.js 1.4, never released). `manualMove` ignores an illegal move again (chess.js 1.x throws).
+* [#778](https://github.com/mliebelt/pgn-viewer/issues/778) Removed the debug output `Board size: ...` in the browser console.
+* [#779](https://github.com/mliebelt/pgn-viewer/issues/779) Edit mode: a comment written without a selected move (start position) is the game comment (before: `TypeError` on `nextElementSibling`).
+* [#780](https://github.com/mliebelt/pgn-viewer/issues/780) Examples `headers.html` / `headers-edit.html` set `headers: true` where the headers are shown (the default is `false`).
+* [#781](https://github.com/mliebelt/pgn-viewer/issues/781) Examples page: corrected 14 copied example names, example 1208 shows the headers, link for `headers` in the API documentation.
+
+### Known problems (open)
+
+* PGN with captures written without `x` (`bc3`) cannot be read, e.g. game 2 of `examples/pgn/great_masters.pgn` ([pgn-reader#269](https://github.com/mliebelt/pgn-reader/issues/269)).
+* Empty variations `( )` make the whole PGN unreadable ([pgn-parser#914](https://github.com/mliebelt/pgn-parser/issues/914)).
 
 ## 1.6.11 2025-04-21
 
