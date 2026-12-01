@@ -1911,7 +1911,6 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
     // console.log("Start computing layout")
     let _boardHeight = computeBoardSize();
     let _boardWidth = _boardHeight;
-    console.log("Board size: " + _boardWidth);
 
     if (hasMode(PgnViewerMode.Board)) {
       if (document.getElementById(id("colorMarkerId"))) {
@@ -1974,7 +1973,6 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
           divBoard.style.gridTemplateRows = `${_gamesHeight} auto minmax(0,${_movesHeight}px) minmax(auto,${_boardHeight}) auto`;
         }
         divBoard.style.gridTemplateColumns = _boardWidth;
-        console.log("Board width: ", _boardWidth);
       }
       recomputeCoordsFonts(that.boardConfig, document.getElementById(id("innerBoardId")));
     } else {
