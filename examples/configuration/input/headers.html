@@ -8,22 +8,22 @@
 <body class='merida zeit'>
 <h3>Parameter headers</h3>
 
-<div>The parameter headers allows to suppress the headers. It is only relevant for the modes
-    view, print and edit, not used in mode board:</div>
+<div>The parameter headers shows the headers (the players from the tags White and Black). The default is
+    <code>false</code>. It is only relevant for the modes view, print and edit, not used in mode board:</div>
 <ul>
-    <li>If not set, show the headers.</li>
-    <li>Show the headers for print as well.</li>
-    <li>Show the headers in edit mode.</li>
-    <li>Shows that headers may be suppressed.</li>
+    <li>If not set, no headers are shown (default).</li>
+    <li>Show the headers for print with <code>headers: true</code>.</li>
+    <li>Show the headers in edit mode with <code>headers: true</code>.</li>
+    <li>Shows that headers may be suppressed explicitly with <code>headers: false</code>.</li>
 </ul>
 <br/>
-Normal pgnView, no special parameters
+Normal pgnView, no special parameters, headers are not shown (default)
 <div id="board0"></div><hr/>
 
-Normal pgnPrint, orientation black, headers are visible
+Normal pgnPrint, orientation black, headers: true
 <div id="board1"></div><hr/>
 
-Normal pgnEdit, headers are visible
+Normal pgnEdit, headers: true
 <div id="board2"></div><hr/>
 
 Normal pgnView, headers: false
@@ -49,8 +49,8 @@ Normal pgnBoard, headers are per default not shown
          '[Site "Berlin"][Date "1852.10.10"]',
          '1. e4 e5 2. Nf3 Nc6  3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5D 6.d4 exd4 7.O-O d3 8.Qb3 Qf6 9.e5 Qg6D 10.Re1 Nge7 11.Ba3 b5 12.Qxb5 Rb8D'].join(" ");
     pgnv = pgnView("board0", {pgn: pgn, width: '450px'});
-    pgnv = pgnPrint("board1", {pgn: pgnp, width: '250px', orientation: 'black'});
-    pgnv = pgnEdit("board2", {pgn: pgn, width: '350px'});
+    pgnv = pgnPrint("board1", {pgn: pgnp, width: '250px', orientation: 'black', headers: true});
+    pgnv = pgnEdit("board2", {pgn: pgn, width: '350px', headers: true});
     pgnv = pgnView("board3", {pgn: pgn, width: '350px', headers: false});
     pgnv = pgnBoard("board4", {pgn: pgn});
 </script>

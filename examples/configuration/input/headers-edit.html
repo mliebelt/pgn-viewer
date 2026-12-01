@@ -8,7 +8,7 @@
 <body class='merida zeit'>
 <h3>Parameter headers for edit</h3>
 
-Normal pgnEdit, headers are visible
+Normal pgnEdit, headers: true
 <div id="board2"></div><hr/>
 
 <script>
@@ -27,7 +27,7 @@ Normal pgnEdit, headers are visible
          '[Result "1-0"][ECO "C52"]',
          '[Site "Berlin"][Date "1852.10.10"]',
          '1. e4 e5 2. Nf3 Nc6  3.Bc4 Bc5 4.b4 Bxb4 5.c3 Ba5D 6.d4 exd4 7.O-O d3 8.Qb3 Qf6 9.e5 Qg6D 10.Re1 Nge7 11.Ba3 b5 12.Qxb5 Rb8D'].join(" ");
-    pgnv = pgnEdit("board2", {pgn: pgn, width: '600px', layout: 'left'});
+    pgnv = pgnEdit("board2", {pgn: pgn, width: '600px', layout: 'left', headers: true});
 </script>
 
 
