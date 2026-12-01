@@ -34,7 +34,7 @@
     "@fortawesome/fontawesome-free": "^7.0.1",
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.0.1",
-    "@mliebelt/pgn-reader": "^1.2.32",
+    "@mliebelt/pgn-reader": "^1.2.33",
     "chessground": "^9.1.1",
     "modaly.js": "^0.5.2",
     "mousetrap-ts": "^1.0.0",
