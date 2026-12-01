@@ -2030,7 +2030,6 @@ b2
 {Alekhine creates a battery on the open c-file. He's also increased the scope of the Queen; it now controls space on the h2-b8 diagonal. Most importantly, he's threatening to ruin White's position with 14...Nxd4 15.Qxd4 Qxd4 16.Qxc4 Rxc4 17.Rxe7 Bxf3 18.gxf3.} 
 14.Ba2 
 {Janowski prevents Black's planned exchange of material while keeping his Bishop on the same diagonal as the Black King. This prevents Black from playing ...h6 to kick the g5-Bishop, because White would just reply Qxg6 (...fxg6 is impossible since the f-pawn is pinned). } 
-( ) 
 13...e6 
 {Blocking the pin on the f7-pawn and clearing a square for the c6-Knight. } 
 15.h3 Ne7 
@@ -2268,7 +2267,6 @@ d6 11.Qe2
 {White's Rooks are connected; his development is complete. The Queen on e2 serves some useful functions. It backs up the Bishop on the a6-f1 diagonal, plus allows Qxf3 (instead of gxf3) in case Black decides to trade his b7-Bishop for the White Knight.} 
 a6 
 {Alekhine suspected that White wanted to force a trade of Bishops by playing Ba6 (eliminating the very well-posted b7-Bishop). Now that move is impossible as both the a8-Rook and b7-Bishop control a6. } 
-( 10...) 
 12.Rfd1 
 {Lasker centralizes the Rook. Rfc1 would not be as good because it traps the a1-Rook behind the a- and b-pawns.} 
 Qb8 
@@ -2288,7 +2286,6 @@ Be4 22.Ne1
 Bxd3 23.Nxd3 Rxc2 24.Rxc2 Rc8 25.hxg6 hxg6 
 {White has managed to open the h-file but will have a tough time getting his heavy pieces over there to exploit it.} 
 26.Na5 Nb6 
-( 25...) 
 27.Ne1 
 {Now the Knight is backing up to overprotect the c2-Rook. This frees the Queen for other duties. } 
 Qe4 
@@ -3857,7 +3854,7 @@ Ke7 1/2
 [Black "Yates,F"]
 [Result "1/2"]
 [ECO "B07"]
-[Annotator "Lopez  "Battle Royale""]
+[Annotator "Lopez Battle Royale"]
 [PlyCount "80"]
 
 1.d4 
@@ -6070,7 +6067,6 @@ Bb4
 Qxd5 6.Bxf6 gxf6 
 {Usually it's not a good idea to trade a Bishop for a Knight so early in the game, but Capa thinks it's a fine move here. The f-pawns are doubled, the h7-pawn is isolated, and the Black Kingside pawns are broken up, discouraging Black from castling on that side.} 
 7.Qd2 { } Qa5 8.Nge2 { } 
-( ) 
 7...Nd7 9.Nc1 { } Nb6 10.Nb3 { } Qg5 { } 11.a3 { } 
 ( 11.Qxg5 fxg5 
 {White doesn't want to do this, as it straightens out the mangled Black Kingside.} 
@@ -6099,7 +6095,6 @@ f5
 h5 21.g3 Nd5 22.Bb5 { } R7d8 23.Rd1 a6 { } 24.Bc4 
 {Threatening to create an isolated pawn.} 
 Nf6 
-( 23...) 
 25.Rxd8+ Rxd8 
 {the Black Rook commands the d-file, but White still controls (or disputes control of) a lot of squares on it. } 
 26.Nf4 Ne4 
@@ -6440,7 +6435,6 @@ Kc6 57.Kd2 Bc4 58.Rae1 Kd6 59.Ra1 Bc7 60.Ke3 Kc6 61.Kd2 Bd8
 {Alekhine's plan is to play ...e5, allowing his Bishop and King to infiltrate White's position (see the variations).} 
 62.Rae1 
 {Bogo fights back by making repeated initiative-grabbing threats.} 
-( ) 
 61...Rg6 63.Ra1 Be7 64.Rae1 
 {Now, however, Bogo is out of threats, so he just starts playing waiting moves to see what his opponent will do.} 
 Bd6 65.Kc2 Kd7 66.Ra1 Bc7 67.Kd2 Kc6 68.Rae1 Bd6 69.Kc2 Kc7 70.Kd2 Kd7 
@@ -7266,7 +7260,6 @@ f6
 {Had Black not advanced his f-pawn, his game would now be over.} 
 ( 31.g5 Qxh5 ) 
 30...Rf7 
-( 30...) 
 ( 30...Rd6 32.Re7 
 {The White Queen will follow to e7. } 
 ) 
@@ -9403,7 +9396,6 @@ Nc1
 {Covering for the b-pawn.} 
 48.a7 
 {The a8-Rook is in the way of the pawn, so now it's stuck -- it can't move without the loss of the pawn. Consequently, Black's attention now shifts to the Kingside.} 
-( ) 
 47...Kh6 49.g4 Rg7 50.h4 
 ( 50.Bc2 
 {An interesting move that gives the Bishop possibilities on both sides of the board. } 
@@ -9411,7 +9403,6 @@ b3 51.Kd1 )
 49...b3 51.Rc8 Rxa7 52.Rxc3 b2 53.Rc6+ Kg7 54.Rb6 Ra1 
 {The idea of course is to win a piece.} 
 55.Rb7+ 
-( ) 
 54...Kg8 56.Rb8+ Kg7 57.Rb7+ Kg8 58.Rb8+ 
 {Lasker's only hope to avoid a loss is a draw by threefold repetition.} 
 1/2
@@ -10030,7 +10021,6 @@ Rf4 { } 29.Rd1
 Qf5 
 {Marshall's threat is to play ...Rc2 (under the Black Queen's protection) and fork the White Queen and Knight.} 
 33.Qa1 
-( ) 
 32...Bc5 
 {The meaning of this move may not be clear to you now, but you'll see what happens in another couple of moves. Marshall must first create disarray in White's camp.} 
 ( 32...Rc2 
@@ -10096,7 +10086,6 @@ Nxd4
 19.exd6 Bf6 
 {The tactical possiblilites are mind-boggling.} 
 20.Be4 
-( ) 
 19...Qxd6 21.Qb1 
 {Yates is angling to play Bxh7+ to win back the pawn, but Bogo doesn't fall for it.} 
 Bg6 22.Nxd4 Bxd4 23.Bxd4 cxd4 24.Qd3 Nb4 
@@ -11240,7 +11229,6 @@ O-O 7.Bd3 Ne4 8.Bxe4 Bxe4 9.O-O
 10.Nd2 
 {Black won't be able to cover everything. } 
 Bf5 
-( 9...) 
 11.Nxd5 e5 12.dxe5 Nxe5 13.e4 Be6 14.Bxe5 Bxe5 15.Nf3 Bg7 16.c3 
 {After the tactical smoke clears, we see Marshall a pawn up with a space advantage, but Lasker has the Bishop pair with an open center. White has the advantage.} 
 Qd6 17.c4 
@@ -12306,7 +12294,6 @@ Nxc3 8.exf5 Nd5
 {Marshall's idea is to play ...Qh3+, driving the King to h1 where it will be mated after ...Qxh2.} 
 22.Rh1 
 {Reti guards the weak h2-square.} 
-( ) 
 21...f4 
 {Now a pawn comes into the attack.} 
 23.f3 Qh3+ 24.Kf2 Rc8 25.Qa5 Nxg3 26.Rhg1 
@@ -12459,10 +12446,8 @@ gxf4 25.Nxc6
 ) 
 28...Be8 
 ( 28...Bxe2 30.Qxe2 Qxd4 31.Nxe6 Qf6 32.Nc5 ) 
-( 28...) 
 30.Qe3 
 {The White Queen must cover g3 because of the threat of mayhem after ...Rxh2.} 
-( ) 
 29...Rf6 
 {His Kingside ambitions stalled, Lasker plans to reposition the Rook to the Queenside. } 
 31.Bf1 Qe7 
@@ -12504,7 +12489,6 @@ Bf8
 ( 42...Rg6 44.f5 Rxg4 45.Qh3+ Qh7 46.Qxg4 exf5 47.Qg5 
 {White is winning, but the game is far from over. Black's Bishop pair is strong.} 
 ) 
-( 42...) 
 44.Qxe6 
 {Marshall goes pawn-grabbing, but in doing so allows Black to grab the initiative. 44.Bd3 was the winning move.} 
 ( 44.Bd3 Bh5 45.Nh6 Rf8 46.Qg5 { } ) 
@@ -12576,7 +12560,6 @@ Qc4+
 Nf6 
 {The Knight is going to g4, where it will start a Kingside attack or to e4 will it will dominate the heart of White's position. } 
 12.Bxf6 
-( ) 
 11...gxf6 13.Nh4 
 {This is a clearance maneuver -- the Knight is getting out of the way of its own f-pawn.} 
 Kh8 
@@ -13549,7 +13532,6 @@ Qd7 28.Rbc1 Bf8 29.a5 Rxc1
 {Now Lasker tries getting the file back.} 
 31.Rc2 Nc4 32.a6 bxa6 33.bxa6 Qd6 34.Ra2 
 {Maroczy isn't ready to trade Queens yet, so he moves to prevent ...Qa3.} 
-( ) 
 33...Ne5 35.Qd1 Qb6 
 {Now Lasker controls two open files. Can he exploit this advantage? Can he continue to accumulate other advantages?} 
 36.Ra1 Rb8 37.Nf5 { } Qb3 38.Qf1 
@@ -13659,7 +13641,6 @@ Qc7
 30.Bb6 
 {The threat is mate in four.} 
 Qc1+ 
-( 29...) 
 31.Kf2 
 {Now you see the reason for the move 25.f3.} 
 Kc8 32.Bc5 g4 33.Bd6 gxf3 34.Qa7 
@@ -13670,7 +13651,6 @@ Rg1+ 40.Kd2 Qd4+ 41.Kc2 Be4+ 42.Bd3 Qxd3+ 43.Kb2 Rb1+ 44.Ka2 Qb3# )
 ( 33...Bxe4 $4 
 {This would just take away the Black King's last remaining cover and further aid White. } 
 35.Ba6+ Bb7 36.Qxb7+ Kd8 37.Qe7# ) 
-( 33...) 
 35.Qb8+ 
 {The best Janowski can do here is chase the Black King around and hope for a mistake by his opponent.} 
 Kd7 36.Qxb7+ Kd8 37.Qb8+ Kd7 38.Qa7+ Kd8 39.Qa5+ Kc8 40.Qa6+ Kd7 41.Qb7+ 
@@ -14130,7 +14110,6 @@ h5
 {Now a battle of maneuver begins.} 
 20.a5 Rd8 21.g3 Qb8 22.Rb2 Bd7 { } 23.Kg2 
 {Since the game is pretty well closed, the King can start to take an active role. The idea is to prevent ...Bh3 (attacking the f1-Rook) and to support an advance of the Kingside pawns.} 
-( ) 
 22...Bc8 24.h3 Qc7 25.Rh1 Re8 26.Kg1 
 {The h3-pawn is covered by the Rook, so the King can drop back into the pocket. } 
 Bd6 27.Rg2 
