@@ -1006,13 +1006,19 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
     return document.getElementById(id("movesId") + i);
   }
 
+  function isNullMove(move: PgnReaderMove) {
+    return move?.notation?.notation === "Z0" || move?.notation?.notation === "--";
+  }
+
   function regenerateMoveSpan(_moveSpan: HTMLElement, move: PgnReaderMove) {
     // Creating the move SAN including everything (may be recreated later)
     let figclass = that.configuration.figurine ? "figurine " + that.configuration.figurine : null;
     // TODO: The 'san' tag is not valid typed, but how to do that for custom elements
     const _linkEle = createEle("san" as keyof HTMLElementTagNameMap, null, null, null, _moveSpan);
     let _san = "";
-    if (hasMode(PgnViewerMode.Puzzle)) {
+    if (isNullMove(move)) {
+      _san = "--";
+    } else if (hasMode(PgnViewerMode.Puzzle)) {
       _san = that.mypgn.getMove(move.index).notation.notation;
     } else if (move.notation && move.notation.fig) {
       const locale = that.configuration.locale;
@@ -1022,7 +1028,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
       figele.appendChild(document.createTextNode(fig));
       _san = that.mypgn.san(move).substring(1);
     } else {
-      _san = that.mypgn.san(move);
+      _san = isNullMove(move) ? "--" : that.mypgn.san(move);
     }
     _linkEle.appendChild(document.createTextNode(_san));
     if (move.nag as string[]) {
@@ -1355,7 +1361,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
       // fen not given, take start position
       myFen = that.mypgn.configuration.position == "start" ? "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" : that.mypgn.configuration.position;
     }
-    if (myMove) {
+    if (myMove && myMove.from && myMove.to) {
       that.board.set({ fen: myFen, lastMove: [myMove.from, myMove.to] });
     } else {
       that.board.set({ fen: myFen, lastMove: [] });
@@ -1406,7 +1412,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
     }
     let fenView: HTMLTextAreaElement = document.getElementById(id("fenId")) as HTMLTextAreaElement;
     if (fenView) {
-      fenView.value = fen;
+      fenView.value = myFen;
     }
     toggleColorMarker(chess.turn());
     resizeLayout();
