@@ -6,7 +6,7 @@
     "pgn",
     "viewer"
   ],
-  "version": "1.6.11",
+  "version": "1.7.0",
   "main": "lib/dist.js",
   "types": "lib/index.d.ts",
   "files": [
@@ -24,7 +24,7 @@
     "clean": "rm -fr lib/*",
     "build": "node_modules/.bin/webpack --config webpack.prod.cjs",
     "start": "node_modules/.bin/webpack serve --config webpack.dev.cjs",
-    "server": "http-server",
+    "server": "http-server -c-1",
     "gen_i18n": "./bin/gen-i18n.cjs",
     "test": "uvu -r tsx test",
     "buildtsc": "tsc src/**/*.ts",

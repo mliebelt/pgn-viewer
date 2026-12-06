@@ -13,7 +13,9 @@ declare global {
     var PgnBaseDefaults: PgnViewerConfiguration;
 }
 
-if (window && !window.PgnBaseDefaults) {
+// #128: Be defensive, `window` may be undefined (non-browser) and is not the global object in some contexts
+// (e.g. content scripts of WebExtensions).
+if (typeof window !== 'undefined' && !window.PgnBaseDefaults) {
     window.PgnBaseDefaults = {}
 }
 

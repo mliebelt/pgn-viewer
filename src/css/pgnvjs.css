@@ -192,11 +192,24 @@
 }
 
 .pgnvjs.layout-top.printMode .moves {
-    width: 110%;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .pgnvjs.printMode > .outerBoard {
     display: none;
+}
+
+/** #789: Diagrams in print mode on their own line, not inline in the text. */
+.pgnvjs.printMode .moves move.diagram {
+    display: block;
+    break-inside: avoid;
+}
+
+.pgnvjs.printMode .moves move.diagram > div {
+    display: flex;
+    justify-content: center;
+    margin: 0.5em 0;
 }
 
 /** Board mode */
@@ -601,4 +614,14 @@ puzzle mode
 .pgnvjs .colorMarker.cm-small {
     width: 10px;
     height: 10px;
+}
+
+/** #606: Board and pieces are background images, which browsers do not print by default. */
+@media print {
+    .pgnvjs cg-board,
+    .pgnvjs cg-board piece,
+    .pgnvjs .swalpgnv {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
 }

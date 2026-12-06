@@ -62,7 +62,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
   let defaults: PgnViewerConfiguration = {
     lazyLoad: true,
     // theme: "blue",
-    pieceStyle: PieceStyle.Merida,
+    // pieceStyle: no default here, the CSS falls back to merida (so that a pieceStyle set in CSS outside is respected)
     // width: '320px',
     // boardSize: '320px',
     manyGames: false,
@@ -96,7 +96,9 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
       hintsId: boardId + "Hints",
     },
   };
-  that.configuration = Object.assign(Object.assign(defaults, PgnBaseDefaults), configuration);
+  // #128: Accessing an undeclared global is an error in strict mode, so check before.
+  const baseDefaults: PgnViewerConfiguration = typeof PgnBaseDefaults !== "undefined" && PgnBaseDefaults ? PgnBaseDefaults : {};
+  that.configuration = Object.assign(Object.assign(defaults, baseDefaults), configuration);
   that.mypgn = new PgnReader(that.configuration);
 
   const timer = new Timer(10);
@@ -659,6 +661,9 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
     that.mousetrap = new Mousetrap(divBoard);
     setBoardClass(theme, Theme);
     divBoard.classList.add("pgnvjs"); // Is used as class for everything included.
+    // The div may be reused with another mode (e.g. in the configurator): Remove the layout of the previous run.
+    divBoard.style.gridTemplateRows = "";
+    divBoard.style.gridTemplateColumns = "";
     setBoardClass(that.configuration.mode, PgnViewerMode, (m: string) => m + "Mode");
     divBoard.setAttribute("tabindex", "0");
     // Add layout for class if configured
@@ -1210,6 +1215,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
     if (hasDiagramNag(move)) {
       const diaID = boardId + "dia" + currentCounter;
       const diaDiv = createEle("div", diaID);
+      _moveSpan.classList.add("diagram");
       _moveSpan.appendChild(diaDiv);
       localBoard(diaID, move.fen, that.userConfiguration, move.nag.indexOf("$221") > -1);
     }
@@ -1500,7 +1506,14 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
         _select.add(_el);
       }
       _select.addEventListener("change", function (ev) {
-        that.mypgn.loadOne(parseInt(_select.value));
+        // #339: Show errors of the selected game (e.g. illegal move) in the UI, not only in the console.
+        that.errorDiv.innerHTML = "";
+        try {
+          that.mypgn.loadOne(parseInt(_select.value));
+        } catch (err) {
+          logError("Game " + (parseInt(_select.value) + 1) + ": " + (err?.message ?? err));
+          return;
+        }
         regenerateMoves(that.mypgn.getMoves());
         // bindFunctions()
         generateHeaders();
@@ -1948,14 +1961,35 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
         setBoardSizeAndWidth(_boardSize, _width);
         return _boardSize;
       } else if (!_boardSize) {
-        _boardSize = pxSize(String(Math.round((parseInt(_width) * 3) / 5)));
+        // #350: If movesWidth is given as well, the board gets the rest of the width.
+        const _movesWidth = parseInt(that.configuration.movesWidth);
+        if (_movesWidth > 0 && parseInt(_width) > _movesWidth) {
+          _boardSize = pxSize(String(parseInt(_width) - _movesWidth));
+        } else {
+          _boardSize = pxSize(String(Math.round((parseInt(_width) * 3) / 5)));
+        }
         setBoardSizeAndWidth(_boardSize, _width);
         return _boardSize;
       } else {
-        _width = pxSize(String(Math.round((parseInt(_boardSize) * 5) / 3)));
+        // #350: If movesWidth is given as well, the width is board plus moves.
+        const _movesWidth = parseInt(that.configuration.movesWidth);
+        if (_movesWidth > 0) {
+          _width = pxSize(String(parseInt(_boardSize) + _movesWidth));
+        } else {
+          _width = pxSize(String(Math.round((parseInt(_boardSize) * 5) / 3)));
+        }
         setBoardSizeAndWidth(_boardSize, _width);
         return _boardSize;
       }
+    }
+
+    // #207, #237: Print mode has no main board, so there is nothing to compute from `boardSize`.
+    // Use the configured width (if any) for the container, otherwise leave everything to the browser.
+    if (hasMode(PgnViewerMode.Print)) {
+      if (that.configuration.width) {
+        divBoard.style.width = that.configuration.width;
+      }
+      return;
     }
 
     // console.log("Start computing layout")

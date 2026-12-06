@@ -9,21 +9,18 @@
 <h3>Set theme in CSS</h3>
 
 <div>Shows how to set the theme in CSS. First: theme used from outer HTML element (look at <kbd>div</kbd>
-    tag). Second: theme == brown (which does not work, see <a href="https://github.com/mliebelt/pgn-viewer/issues/346">#346</a>
-    that shows it. Third: theme == green.
+    tag). Second: theme == brown (see <a href="https://github.com/mliebelt/pgn-viewer/issues/346">#346</a>,
+    was not working before). Third: theme == green.
 </div>
 
-<div>Demonstrates that the usage of theme in CSS and as parameter is not recommended. Here is the case for the
-boards from left to right:
+<div>The theme set directly at a board always wins over the theme set outside, independent of the order
+of the definitions in the CSS file. Here is the case for the boards from left to right:
 <ol>
-    <li>Default taken from CSS only (zeit), works.</li>
-    <li>Default taken from CSS (zeit), even when <kbd>theme: "brown"</kbd> is done in configuration, does not work.</li>
-    <li>Default overridden by configuration, <kbd>theme: "green", works</kbd></li>
+    <li>Default taken from CSS only (zeit).</li>
+    <li>Default taken from CSS (zeit), overridden by <kbd>theme: "brown"</kbd> in the configuration.</li>
+    <li>Default overridden by configuration, <kbd>theme: "green"</kbd>.</li>
 </ol>
-
-What is the difference of themes zeit, brown, and green? The order in the CSS file is: brown, zeit, green. It looks
-like the order in CSS defines which can overwrite what ... (which is strange). Or we have 2 rules matching, and because
-it is the background-image (which can be set multiple times), only the latest / most top is visible.</div>
+See also the examples <kbd>02-*_pieceStyle-css.html</kbd> that combine theme and pieceStyle.</div>
 
 <div class="zeit merida">
     <div id="board1" style="width: 320px; float: left; margin-right: 25px"></div>

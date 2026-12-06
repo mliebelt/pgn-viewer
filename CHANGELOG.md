@@ -5,11 +5,17 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 I don't do "releases" in Github any more, please use `npm pack @mliebelt/pgn-viewer@1.6.0` to get the "release" directly from NPM.
 
-## Unknown version
+## 1.7.0 2026-12-06
 
-Not released yet. The release waits for more fixes from the browser check (decision of the author, 2026-12-01).
+### Added
+
+* [#587](https://github.com/mliebelt/pgn-viewer/issues/587) Null moves (`--` and `Z0`) are understood by the viewer (thx to @ppeloton, #787).
+* [#789](https://github.com/mliebelt/pgn-viewer/issues/789) `pgnPrint`: diagrams are shown centered on their own line, and the comments and moves after a diagram follow below it. Moves with a diagram get the CSS class `diagram`.
 
 ### Changed
+
+* The default `pieceStyle` (`merida`) is no longer set as class at every board by JavaScript, but is the fallback in the CSS. This allows to set the `pieceStyle` in CSS on an outer element (see [#344](https://github.com/mliebelt/pgn-viewer/issues/344)). Boards and pieces are defined by CSS custom properties now (`--pgnv-board-image`, `--pgnv-piece-<piece>-<color>`), so own CSS that overrides `background-image` of `cg-board` or `piece` has to be adapted.
+* `npm run server` starts `http-server` with caching switched off (`-c-1`).
 
 * [#771](https://github.com/mliebelt/pgn-viewer/issues/771) Updated `@mliebelt/pgn-reader` to 1.2.32: newer `pgn-parser` (1.4.20) and `pgn-writer` (1.1.0), and **chess.js 1.4 instead of 0.12** (bundled through the reader). Replaced `tsm` by `tsx` for the tests, removed unused `ts-node`, `npm audit fix`.
 * [#475](https://github.com/mliebelt/pgn-viewer/issues/475) Updated `@mliebelt/pgn-reader` to 1.2.33 (see Fixed).
@@ -17,6 +23,12 @@ Not released yet. The release waits for more fixes from the browser check (decis
 
 ### Fixed
 
+* [#128](https://github.com/mliebelt/pgn-viewer/issues/128) `window` and `PgnBaseDefaults` are accessed defensively (strict mode, WebExtension content scripts).
+* [#190](https://github.com/mliebelt/pgn-viewer/issues/190), [#207](https://github.com/mliebelt/pgn-viewer/issues/207), [#237](https://github.com/mliebelt/pgn-viewer/issues/237) `pgnPrint`: the container uses the configured `width` and not `boardSize` (columns and diagrams overlapped), no scrollbar by `width: 110%` of the moves, and the grid layout of a previous run (e.g. in the Configurator when switching the mode) is reset, so the moves are no longer squeezed into a small box.
+* [#339](https://github.com/mliebelt/pgn-viewer/issues/339) An error when switching to a game in a multi game PGN is shown in the UI, not only in the console.
+* [#344](https://github.com/mliebelt/pgn-viewer/issues/344), [#345](https://github.com/mliebelt/pgn-viewer/issues/345), [#346](https://github.com/mliebelt/pgn-viewer/issues/346) The `pieceStyle` and `theme` set at a board always win over the ones set in CSS outside of the board, independent of the order of the definitions in the CSS file. Examples `02-*_pieceStyle-css.html` and `03_theme-css.html` show that.
+* [#350](https://github.com/mliebelt/pgn-viewer/issues/350) Layout `left` / `right`: `width` or `boardSize` combined with `movesWidth` gives a board and moves that fit together (board size = `width` - `movesWidth`).
+* [#606](https://github.com/mliebelt/pgn-viewer/issues/606) Board and pieces are printed even if the browser option for background graphics is off (`print-color-adjust: exact`).
 * [#353](https://github.com/mliebelt/pgn-viewer/issues/353) Setting `highlight: {lastMove: false}` is passed to Chessground (thx to @OguzOzkeroglu, #767).
 * [#475](https://github.com/mliebelt/pgn-viewer/issues/475) `getPgn().getGame(index)` returns the moves and the game comment of game `index`, not of the current game (fixed in pgn-reader 1.2.33, [pgn-reader#266](https://github.com/mliebelt/pgn-reader/issues/266)).
 * [#521](https://github.com/mliebelt/pgn-viewer/issues/521) Example `4_many-many-games-left.html` works again: corrected the data in `examples/pgn/newyork1924.pgn` (empty variations, a tag with unescaped quotes).
@@ -30,6 +42,10 @@ Not released yet. The release waits for more fixes from the browser check (decis
 
 * PGN with captures written without `x` (`bc3`) cannot be read, e.g. game 2 of `examples/pgn/great_masters.pgn` ([pgn-reader#269](https://github.com/mliebelt/pgn-reader/issues/269)).
 * Empty variations `( )` make the whole PGN unreadable ([pgn-parser#914](https://github.com/mliebelt/pgn-parser/issues/914)).
+* A game with only the tag `FEN` (no `SetUp`) is read from the start position ([pgn-reader#272](https://github.com/mliebelt/pgn-reader/issues/272)).
+* `pgnEdit` with `startPlay` and `hideMovesBefore` throws a `TypeError` ([#790](https://github.com/mliebelt/pgn-viewer/issues/790)).
+* Some NAGs are shown as `$n` instead of a symbol ([#793](https://github.com/mliebelt/pgn-viewer/issues/793)).
+* Text of the moves is sometimes selected when clicking *Next* in many games ([#792](https://github.com/mliebelt/pgn-viewer/issues/792)).
 
 ## 1.6.11 2025-04-21
 
