@@ -192,7 +192,8 @@
 }
 
 .pgnvjs.layout-top.printMode .moves {
-    width: 110%;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .pgnvjs.printMode > .outerBoard {

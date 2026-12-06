@@ -1979,6 +1979,15 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
       }
     }
 
+    // #207, #237: Print mode has no main board, so there is nothing to compute from `boardSize`.
+    // Use the configured width (if any) for the container, otherwise leave everything to the browser.
+    if (hasMode(PgnViewerMode.Print)) {
+      if (that.configuration.width) {
+        divBoard.style.width = that.configuration.width;
+      }
+      return;
+    }
+
     // console.log("Start computing layout")
     let _boardHeight = computeBoardSize();
     let _boardWidth = _boardHeight;
