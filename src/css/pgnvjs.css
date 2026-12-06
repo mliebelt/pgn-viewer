@@ -200,6 +200,18 @@
     display: none;
 }
 
+/** #789: Diagrams in print mode on their own line, not inline in the text. */
+.pgnvjs.printMode .moves move.diagram {
+    display: block;
+    break-inside: avoid;
+}
+
+.pgnvjs.printMode .moves move.diagram > div {
+    display: flex;
+    justify-content: center;
+    margin: 0.5em 0;
+}
+
 /** Board mode */
 .pgnvjs.layout-top.boardMode {
     gap: 0;

@@ -1215,6 +1215,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
     if (hasDiagramNag(move)) {
       const diaID = boardId + "dia" + currentCounter;
       const diaDiv = createEle("div", diaID);
+      _moveSpan.classList.add("diagram");
       _moveSpan.appendChild(diaDiv);
       localBoard(diaID, move.fen, that.userConfiguration, move.nag.indexOf("$221") > -1);
     }
