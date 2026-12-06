@@ -661,6 +661,9 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
     that.mousetrap = new Mousetrap(divBoard);
     setBoardClass(theme, Theme);
     divBoard.classList.add("pgnvjs"); // Is used as class for everything included.
+    // The div may be reused with another mode (e.g. in the configurator): Remove the layout of the previous run.
+    divBoard.style.gridTemplateRows = "";
+    divBoard.style.gridTemplateColumns = "";
     setBoardClass(that.configuration.mode, PgnViewerMode, (m: string) => m + "Mode");
     divBoard.setAttribute("tabindex", "0");
     // Add layout for class if configured
