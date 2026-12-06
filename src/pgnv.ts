@@ -1500,7 +1500,14 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
         _select.add(_el);
       }
       _select.addEventListener("change", function (ev) {
-        that.mypgn.loadOne(parseInt(_select.value));
+        // #339: Show errors of the selected game (e.g. illegal move) in the UI, not only in the console.
+        that.errorDiv.innerHTML = "";
+        try {
+          that.mypgn.loadOne(parseInt(_select.value));
+        } catch (err) {
+          logError("Game " + (parseInt(_select.value) + 1) + ": " + (err?.message ?? err));
+          return;
+        }
         regenerateMoves(that.mypgn.getMoves());
         // bindFunctions()
         generateHeaders();
