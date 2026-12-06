@@ -603,3 +603,13 @@ puzzle mode
     width: 10px;
     height: 10px;
 }
+
+/** #606: Board and pieces are background images, which browsers do not print by default. */
+@media print {
+    .pgnvjs cg-board,
+    .pgnvjs cg-board piece,
+    .pgnvjs .swalpgnv {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+}
