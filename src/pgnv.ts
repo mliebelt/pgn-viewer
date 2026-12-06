@@ -62,7 +62,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
   let defaults: PgnViewerConfiguration = {
     lazyLoad: true,
     // theme: "blue",
-    pieceStyle: PieceStyle.Merida,
+    // pieceStyle: no default here, the CSS falls back to merida (so that a pieceStyle set in CSS outside is respected)
     // width: '320px',
     // boardSize: '320px',
     manyGames: false,

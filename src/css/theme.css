@@ -134,45 +134,46 @@ move san nag {
  * Boards and pieces are defined via CSS custom properties (#345, #346): Custom properties
  * are inherited from the nearest ancestor, so a theme / pieceStyle set directly at a board
  * always wins over one set outside (e.g. at the body), independent of the order of the rules.
+ * If nothing is set at all, the fallbacks are brown (board) and merida (pieces).
  */
 cg-board {
   background-image: var(--pgnv-board-image, url(../img/board/brown.svg));
 }
 .pgnvjs cg-board piece.pawn.white {
-  background-image: var(--pgnv-piece-pawn-white);
+  background-image: var(--pgnv-piece-pawn-white, url('../img/chesspieces/merida/wP.svg'));
 }
 .pgnvjs cg-board piece.bishop.white {
-  background-image: var(--pgnv-piece-bishop-white);
+  background-image: var(--pgnv-piece-bishop-white, url('../img/chesspieces/merida/wB.svg'));
 }
 .pgnvjs cg-board piece.knight.white {
-  background-image: var(--pgnv-piece-knight-white);
+  background-image: var(--pgnv-piece-knight-white, url('../img/chesspieces/merida/wN.svg'));
 }
 .pgnvjs cg-board piece.rook.white {
-  background-image: var(--pgnv-piece-rook-white);
+  background-image: var(--pgnv-piece-rook-white, url('../img/chesspieces/merida/wR.svg'));
 }
 .pgnvjs cg-board piece.queen.white {
-  background-image: var(--pgnv-piece-queen-white);
+  background-image: var(--pgnv-piece-queen-white, url('../img/chesspieces/merida/wQ.svg'));
 }
 .pgnvjs cg-board piece.king.white {
-  background-image: var(--pgnv-piece-king-white);
+  background-image: var(--pgnv-piece-king-white, url('../img/chesspieces/merida/wK.svg'));
 }
 .pgnvjs cg-board piece.pawn.black {
-  background-image: var(--pgnv-piece-pawn-black);
+  background-image: var(--pgnv-piece-pawn-black, url('../img/chesspieces/merida/bP.svg'));
 }
 .pgnvjs cg-board piece.bishop.black {
-  background-image: var(--pgnv-piece-bishop-black);
+  background-image: var(--pgnv-piece-bishop-black, url('../img/chesspieces/merida/bB.svg'));
 }
 .pgnvjs cg-board piece.knight.black {
-  background-image: var(--pgnv-piece-knight-black);
+  background-image: var(--pgnv-piece-knight-black, url('../img/chesspieces/merida/bN.svg'));
 }
 .pgnvjs cg-board piece.rook.black {
-  background-image: var(--pgnv-piece-rook-black);
+  background-image: var(--pgnv-piece-rook-black, url('../img/chesspieces/merida/bR.svg'));
 }
 .pgnvjs cg-board piece.queen.black {
-  background-image: var(--pgnv-piece-queen-black);
+  background-image: var(--pgnv-piece-queen-black, url('../img/chesspieces/merida/bQ.svg'));
 }
 .pgnvjs cg-board piece.king.black {
-  background-image: var(--pgnv-piece-king-black);
+  background-image: var(--pgnv-piece-king-black, url('../img/chesspieces/merida/bK.svg'));
 }
 
 /*
