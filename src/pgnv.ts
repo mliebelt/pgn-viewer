@@ -1955,11 +1955,23 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
         setBoardSizeAndWidth(_boardSize, _width);
         return _boardSize;
       } else if (!_boardSize) {
-        _boardSize = pxSize(String(Math.round((parseInt(_width) * 3) / 5)));
+        // #350: If movesWidth is given as well, the board gets the rest of the width.
+        const _movesWidth = parseInt(that.configuration.movesWidth);
+        if (_movesWidth > 0 && parseInt(_width) > _movesWidth) {
+          _boardSize = pxSize(String(parseInt(_width) - _movesWidth));
+        } else {
+          _boardSize = pxSize(String(Math.round((parseInt(_width) * 3) / 5)));
+        }
         setBoardSizeAndWidth(_boardSize, _width);
         return _boardSize;
       } else {
-        _width = pxSize(String(Math.round((parseInt(_boardSize) * 5) / 3)));
+        // #350: If movesWidth is given as well, the width is board plus moves.
+        const _movesWidth = parseInt(that.configuration.movesWidth);
+        if (_movesWidth > 0) {
+          _width = pxSize(String(parseInt(_boardSize) + _movesWidth));
+        } else {
+          _width = pxSize(String(Math.round((parseInt(_boardSize) * 5) / 3)));
+        }
         setBoardSizeAndWidth(_boardSize, _width);
         return _boardSize;
       }
