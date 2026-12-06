@@ -96,7 +96,9 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
       hintsId: boardId + "Hints",
     },
   };
-  that.configuration = Object.assign(Object.assign(defaults, PgnBaseDefaults), configuration);
+  // #128: Accessing an undeclared global is an error in strict mode, so check before.
+  const baseDefaults: PgnViewerConfiguration = typeof PgnBaseDefaults !== "undefined" && PgnBaseDefaults ? PgnBaseDefaults : {};
+  that.configuration = Object.assign(Object.assign(defaults, baseDefaults), configuration);
   that.mypgn = new PgnReader(that.configuration);
 
   const timer = new Timer(10);
