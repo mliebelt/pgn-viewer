@@ -14,6 +14,7 @@ I don't do "releases" in Github any more, please use `npm pack @mliebelt/pgn-vie
 
 ### Fixed
 
+* [#804](https://github.com/mliebelt/pgn-viewer/issues/804) Flipping the board keeps inner coordinates inside the board.
 * [#416](https://github.com/mliebelt/pgn-viewer/issues/416) A line no longer breaks between move number and move, also in variations, and a move like `O-O` is never split. The distance between number and move is set by CSS now (`margin-right` of `move-number`), so it is not stretched in justified text. Own CSS that relies on `move` being `inline-block` may have to be adapted.
 * [#801](https://github.com/mliebelt/pgn-viewer/issues/801) `pgnPrint`: a move with a diagram stays in the line of the text before it (e.g. `17. f4`), only the diagram starts on its own line.
 * [#796](https://github.com/mliebelt/pgn-viewer/issues/796) The *Play* button does nothing if `timerTime` is empty or invalid: now the default of 700 ms is used. A `timerTime` that is not a multiple of 10 no longer results in a much longer interval. The Configurator only sets `timerTime` if the field has a value.
