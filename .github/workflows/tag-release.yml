@@ -1,0 +1,132 @@
+# Automatic release tagging.
+#
+# When a release commit like "Preparation of release 1.7.2" (also "Prepare
+# release" or "new release") arrives on main, this workflow creates the annotated
+# tag v1.7.2 on the new head of main, which is what gets published to npm (for a
+# merged pull request: the merge commit). As a safety net the version found in
+# the commit message must match the version in package.json, otherwise the run
+# fails loudly instead of tagging something wrong.
+#
+# The manual trigger (Actions page -> "Run workflow") allows tagging a commit by
+# hand.
+name: Tag release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version to tag, e.g. 1.7.2"
+        required: true
+        type: string
+      sha:
+        description: "Commit SHA to tag (defaults to the newest commit on the selected branch)"
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  tag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Find release version and commit
+        id: release
+        env:
+          COMMITS: ${{ toJSON(github.event.commits) }}
+          HEAD_MESSAGE: ${{ github.event.head_commit.message }}
+          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_SHA: ${{ inputs.sha }}
+        run: |
+          set -euo pipefail
+          if [ -n "${INPUT_VERSION:-}" ]; then
+            # Manual input is used directly later, so it must be plain X.Y.Z / hex.
+            if ! printf '%s' "$INPUT_VERSION" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+              echo "::error::Version must look like 1.7.2, got: $INPUT_VERSION"
+              exit 1
+            fi
+            if [ -n "${INPUT_SHA:-}" ] && ! printf '%s' "$INPUT_SHA" | grep -qE '^[0-9a-fA-F]{7,40}$'; then
+              echo "::error::SHA must be a hex commit hash, got: $INPUT_SHA"
+              exit 1
+            fi
+            echo "Manual run, using given version." >&2
+            echo "version=$INPUT_VERSION" >> "$GITHUB_OUTPUT"
+            echo "sha=${INPUT_SHA:-$GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          RE='(?i)(?:prepare release|preparation of release|new release) (?<v>[0-9]+\.[0-9]+\.[0-9]+)'
+          # Match only the commit SUBJECT (first line) - example text about
+          # release messages inside a commit body must not trigger anything.
+          found=$(printf '%s' "${COMMITS:-}" | jq -r --arg re "$RE" \
+            '[ . // [] | .[]
+               | (.message | split("\n")[0]) as $subject
+               | select($subject | test($re))
+               | $subject | capture($re).v
+             ] | (last // "")')
+          # Fallback: GitHub truncates the commit list in the event payload to
+          # 20 entries, so also look into the head commit message. For a merged
+          # pull request the title sits on the third line of that message
+          # ("Merge pull request #N ..." / empty line / title), so check the
+          # first three lines only - not the body.
+          if [ -z "$found" ] && [ -n "${HEAD_MESSAGE:-}" ]; then
+            head_version=$(printf '%s' "$HEAD_MESSAGE" | head -n 3 \
+              | grep -oiP '(prepare release|preparation of release|new release) \K[0-9]+\.[0-9]+\.[0-9]+' | tail -1 || true)
+            if [ -n "$head_version" ]; then
+              found="$head_version"
+            fi
+          fi
+          if [ -z "$found" ]; then
+            echo "No release commit in this push, nothing to do."
+            exit 0
+          fi
+          if ! printf '%s' "$found" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::Unexpected format in found match: $found"
+            exit 1
+          fi
+          echo "sha=$GITHUB_SHA" >> "$GITHUB_OUTPUT"
+          echo "version=$found" >> "$GITHUB_OUTPUT"
+          echo "Release $found, tagging ${GITHUB_SHA:0:7}." >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Check if the tag already exists
+        id: existing
+        if: steps.release.outputs.version != ''
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+          REPOSITORY: ${{ github.repository }}
+        run: |
+          if git ls-remote --exit-code --tags "https://github.com/$REPOSITORY" \
+               "refs/tags/v$VERSION" > /dev/null; then
+            echo "Tag v$VERSION exists already, nothing to do."
+            echo "Tag v$VERSION already existed." >> "$GITHUB_STEP_SUMMARY"
+            echo "found=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out the commit to tag
+        if: steps.release.outputs.version != '' && steps.existing.outputs.found != 'true'
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ steps.release.outputs.sha }}
+          fetch-depth: 1
+
+      - name: Verify version and create the tag
+        if: steps.release.outputs.version != '' && steps.existing.outputs.found != 'true'
+        env:
+          VERSION: ${{ steps.release.outputs.version }}
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "$VERSION" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "::error::Internal error, unexpected version format: $VERSION"
+            exit 1
+          fi
+          actual=$(node -p "require('./package.json').version")
+          if [ "$actual" != "$VERSION" ]; then
+            echo "::error::Commit message says $VERSION, but package.json of that commit says $actual - refusing to tag."
+            exit 1
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git tag -a "v$VERSION" -m "Release $VERSION"
+          git push origin "refs/tags/v$VERSION"
+          echo "Tag v$VERSION created and pushed." >> "$GITHUB_STEP_SUMMARY"
