@@ -1674,7 +1674,8 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
             .forEach((element) => {
               (element as HTMLElement).style.fontSize = fs;
             });
-          adjustFontForCoords(parseInt(fs), that.configuration, document.querySelector("#" + boardId));
+          // #804: boardConfig, not configuration: only boardConfig has the defaults like coordsInner
+          adjustFontForCoords(parseInt(fs), that.boardConfig, document.querySelector("#" + boardId));
         }
         switchHeaderValues();
       });
