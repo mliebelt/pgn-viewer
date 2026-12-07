@@ -5,6 +5,12 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 I don't do "releases" in Github any more, please use `npm pack @mliebelt/pgn-viewer@1.6.0` to get the "release" directly from NPM.
 
+## Unknown version
+
+### Fixed
+
+* [#796](https://github.com/mliebelt/pgn-viewer/issues/796) The *Play* button does nothing if `timerTime` is empty or invalid: now the default of 700 ms is used. A `timerTime` that is not a multiple of 10 no longer results in a much longer interval. The Configurator only sets `timerTime` if the field has a value.
+
 ## 1.7.1 2026-12-07
 
 ### Changed

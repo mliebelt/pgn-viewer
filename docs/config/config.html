@@ -197,7 +197,7 @@
                 <option value="list">list</option>
             </select><!-- timerTime -->
             <label for="timerTime">Timer Time</label>
-            <input type="number" id="timerTime" class="number">
+            <input type="number" id="timerTime" class="number" placeholder="700">
         </div>
 
         <div class="section">
@@ -403,7 +403,9 @@
         configuration['pieceStyle'] = pieceStyle;
         configuration['figurine'] = figurine;
         configuration['locale'] = locale;
-        configuration['timerTime'] = timerTime;
+        if (timerTime) {
+            configuration['timerTime'] = Number(timerTime);
+        }
         configuration['coordsFactor'] = coordsFactor;
         configuration['coordsFontSize'] = coordsFontSize;
         configuration['startPlay'] = startPlay;
