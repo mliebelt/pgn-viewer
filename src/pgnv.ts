@@ -1126,7 +1126,10 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
       const num = createEle("move-number" as keyof HTMLElementTagNameMap, null, clazz, null, spanOrDiv);
       num.setAttribute("data-value", String(mn));
       const isList = that.configuration.notationLayout === "list" && !isVariation;
-      num.appendChild(document.createTextNode("" + mn + (currentMove.turn == "w" || isList ? ". " : "... ")));
+      // #416: No line break between number and move. A (non breaking) space would be stretched in justified text, so
+      // the number ends with a word joiner, and the distance to the move is defined in CSS.
+      const dots = currentMove.turn == "w" || isList ? "." : "...";
+      num.appendChild(document.createTextNode("" + mn + dots + (isList ? " " : "\u2060")));
     }
 
     function isVariant() {
