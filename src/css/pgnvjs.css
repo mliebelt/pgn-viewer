@@ -379,9 +379,25 @@
     white-space: nowrap;
 }
 
-.pgnvjs .moves > move,
 .result {
     display: inline-block;
+}
+
+/** #416: Moves are inline (an inline-block would always allow a line break before it), and a line may break after a
+    move, but not between move number and move. Moves with a diagram are followed by a block anyway. */
+.pgnvjs .moves.inline move:not(.diagram)::after,
+.pgnvjs .moves .variation move::after {
+    content: "\200B";
+}
+
+/** #416: Distance between move number and move, see createMoveNumberSpan */
+.pgnvjs .moves move-number {
+    margin-right: 0.25em;
+}
+
+/** A move (like O-O) is never broken into two lines */
+.pgnvjs .moves move san {
+    white-space: nowrap;
 }
 
 .pgnvjs .variation,
@@ -391,6 +407,7 @@
 }
 
 .pgnvjs .moves.list > move-number {
+    margin-right: 0;
     flex: 0 0 15%;
     justify-content: center;
     display: flex;
