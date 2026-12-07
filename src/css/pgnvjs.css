@@ -200,16 +200,18 @@
     display: none;
 }
 
-/** #789: Diagrams in print mode on their own line, not inline in the text. */
+/** #789: Diagrams in print mode on their own line, not inline in the text.
+    Only the diagram is a block, the move itself stays in the line of the text before. */
 .pgnvjs.printMode .moves move.diagram {
-    display: block;
-    break-inside: avoid;
+    display: inline;
 }
 
 .pgnvjs.printMode .moves move.diagram > div {
     display: flex;
     justify-content: center;
     margin: 0.5em 0;
+    break-inside: avoid;
+    break-before: avoid;
 }
 
 /** Board mode */
