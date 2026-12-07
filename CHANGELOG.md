@@ -5,6 +5,18 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 I don't do "releases" in Github any more, please use `npm pack @mliebelt/pgn-viewer@1.6.0` to get the "release" directly from NPM.
 
+## 1.7.1 2026-12-07
+
+### Changed
+
+* Updated `@mliebelt/pgn-reader` to 1.3.0, with `pgn-parser` 1.5.0 and `pgn-writer` 1.2.0: more NAG glyphs are read, empty variations are ignored, and `↑` / `→` are read as `$36` / `$40` (they were swapped before).
+* PGN text written by the viewer (e.g. in edit mode): NAGs stay `$<number>`, now with one space before (`e4 $1`). Commands in comments (`[%clk]`, `[%eval]`, ...) are written together with the text as one comment.
+
+### Fixed
+
+* [#587](https://github.com/mliebelt/pgn-viewer/issues/587) Null moves: black null moves have a move number, and the variations of a null move are read and shown.
+* A game with a `FEN` tag but without a `SetUp` tag starts from that position (before: `No legal move`, see [pgn-reader#272](https://github.com/mliebelt/pgn-reader/issues/272)).
+
 ## 1.7.0 2026-12-06
 
 ### Added

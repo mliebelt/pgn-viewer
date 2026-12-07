@@ -1892,7 +1892,8 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
     }
 
     function computePgn() {
-      return that.mypgn.writePgn();
+      // NAGs as `$n`, the viewer does not take over the symbols of the writer yet (#786)
+      return that.mypgn.writePgn({ nags: "standard" });
     }
 
     function showPgn(val: string) {
