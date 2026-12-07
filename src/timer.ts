@@ -81,7 +81,8 @@ class Timer {
 
     bind(when:number, callback:any) {
         if (when && callback) {
-            var ticks = millisecondsToTicks(when, this._resolution);
+            // Only whole ticks can be reached, see `ticks % notification.ticks` in start() (#796)
+            var ticks = Math.max(1, Math.round(millisecondsToTicks(when, this._resolution)));
             this._notifications.push({
                 ticks: ticks,
                 callback: callback

@@ -20,3 +20,13 @@ timerSuite("should create a Timer and use it", async function (done){
     // done
 })
 // timerSuite.run()
+
+const tickSuite = suite("When binding a time to the Timer")
+const ticksOf = (when: number) => (new Timer(10).bind(when, () => {}) as any)._notifications[0].ticks
+tickSuite("should use whole ticks for times that are no multiple of the resolution (#796)", function () {
+    assert.is(ticksOf(700), 70)
+    assert.is(ticksOf(705), 71)
+    assert.is(ticksOf(703), 70)
+    assert.is(ticksOf(1), 1)
+})
+tickSuite.run()
