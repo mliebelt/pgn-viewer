@@ -7,6 +7,10 @@ I don't do "releases" in Github any more, please use `npm pack @mliebelt/pgn-vie
 
 ## Unknown version
 
+### Changed
+
+* Updated Chessground from 9 to 10, which is published as `@lichess-org/chessground` now (the package `chessground` is deprecated). If your CSS or code uses Chessground internals: the option `drawable.eraseOnClick` is called `eraseOnMovablePieceClick`, and there are new SVG layers (`cg-shapes-below`, `cg-custom-below`).
+
 ### Fixed
 
 * [#796](https://github.com/mliebelt/pgn-viewer/issues/796) The *Play* button does nothing if `timerTime` is empty or invalid: now the default of 700 ms is used. A `timerTime` that is not a multiple of 10 no longer results in a much longer interval. The Configurator only sets `timerTime` if the field has a value.

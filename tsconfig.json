@@ -12,7 +12,7 @@
     "ignoreDeprecations": "6.0",
     "lib": ["ES2017", "DOM"],
     "module": "ES6",
-    "moduleResolution": "Node",
+    "moduleResolution": "bundler",
     "noImplicitAny": false,
     "noImplicitThis": false,
     //    "noImplicitReturns": true,

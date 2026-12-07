@@ -1,7 +1,7 @@
-import {Api} from "chessground/api"
+import {Api} from "@lichess-org/chessground/api"
 import {PgnReader, Field} from "@mliebelt/pgn-reader"
 import Mousetrap from "mousetrap-ts";
-import {Config} from "chessground/config";
+import {Config} from "@lichess-org/chessground/config";
 import { Tags, TagKeys } from "@mliebelt/pgn-types"
 export { Tags, TagKeys }
 

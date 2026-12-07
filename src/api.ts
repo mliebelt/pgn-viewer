@@ -1,4 +1,4 @@
-import {FEN} from "chessground/types";
+import {FEN} from "@lichess-org/chessground/types";
 
 export interface Api {
     // Here should be following all functions that are given as return to the callers, that want to

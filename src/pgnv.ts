@@ -31,11 +31,11 @@ library.add(
   faGear,
 );
 dom.watch();
-import { Chessground } from "chessground";
-import { Color } from "chessground/types";
-import { Config } from "chessground/config";
-import "../node_modules/chessground/assets/chessground.base.css";
-import "../node_modules/chessground/assets/chessground.brown.css";
+import { Chessground } from "@lichess-org/chessground";
+import { Color } from "@lichess-org/chessground/types";
+import { Config } from "@lichess-org/chessground/config";
+import "../node_modules/@lichess-org/chessground/assets/chessground.base.css";
+import "../node_modules/@lichess-org/chessground/assets/chessground.brown.css";
 import Mousetrap from "mousetrap-ts";
 import { Field, GameComment, hasDiagramNag, NAGs, nagToSymbol, PgnReader, PgnReaderMove, PROMOTIONS, Shape } from "@mliebelt/pgn-reader";
 import { ParseTree } from "@mliebelt/pgn-parser";
