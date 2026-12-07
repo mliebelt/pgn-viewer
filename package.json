@@ -28,7 +28,8 @@
     "gen_i18n": "./bin/gen-i18n.cjs",
     "test": "uvu -r tsx test",
     "buildtsc": "tsc src/**/*.ts",
-    "gen_examples": "node ./bin/gen_examples.mjs"
+    "gen_examples": "node ./bin/gen_examples.mjs",
+    "prepare": "npm run build && npm test"
   },
   "dependencies": {
     "@fortawesome/fontawesome-free": "^7.0.1",
