@@ -54,6 +54,8 @@ import Modaly from "modaly.js";
  * of pgnBase to build new functionality. The configuration here is the super-set
  * of all the configurations of the other functions.
  */
+const DEFAULT_TIMER_TIME = 700;
+
 let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) {
   // Section defines the variables needed everywhere.
   let that: Base = { mypgn: null, board: null, mousetrap: null };
@@ -72,7 +74,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
     showFen: false,
     layout: Layout.Top,
     headers: false,
-    timerTime: 700,
+    timerTime: DEFAULT_TIMER_TIME,
     locale: "en",
     movable: { free: false }, // no documentation
     highlight: { lastMove: true }, // no documentation
@@ -1648,7 +1650,9 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
         makeMove(null, null, null);
       }
 
-      timer.bind(that.configuration.timerTime, function () {
+      // An empty or invalid value (e.g. from a form field) must not disable the Play button (#796)
+      const timerTime = Number(that.configuration.timerTime);
+      timer.bind(timerTime > 0 ? timerTime : DEFAULT_TIMER_TIME, function () {
         nextMove();
       });
       addEventListener(id("buttonsId") + "flipper", "click", function () {
