@@ -1,5 +1,4 @@
 const path = require('path');
-const { CleanWebpackPlugin } = require('clean-webpack-plugin');
 const CompressionPlugin = require('compression-webpack-plugin');
 //const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
 
@@ -7,7 +6,6 @@ module.exports = {
     entry: './src/index.ts',
     plugins: [
         //new BundleAnalyzerPlugin(),
-        new CleanWebpackPlugin(),
         new CompressionPlugin(),
     ],
     output: {
@@ -16,7 +14,8 @@ module.exports = {
         publicPath: '/lib/',
         library: 'PGNV',
         libraryTarget: 'umd',
-        globalObject: 'this' // Ensures compatibility across environments
+        globalObject: 'this', // Ensures compatibility across environments
+        clean: true // Remove old files of the output directory before a build
     },
     resolve: {
         extensions: ['.ts', '.js'],

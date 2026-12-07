@@ -10,6 +10,7 @@ I don't do "releases" in Github any more, please use `npm pack @mliebelt/pgn-vie
 ### Changed
 
 * Updated Chessground from 9 to 10, which is published as `@lichess-org/chessground` now (the package `chessground` is deprecated). If your CSS or code uses Chessground internals: the option `drawable.eraseOnClick` is called `eraseOnMovablePieceClick`, and there are new SVG layers (`cg-shapes-below`, `cg-custom-below`).
+* Build: webpack cleans `lib/` itself (`output.clean`), `clean-webpack-plugin` is removed, and with it an old `glob` with a security alert (development only).
 
 ### Fixed
 
