@@ -6,7 +6,7 @@
     "pgn",
     "viewer"
   ],
-  "version": "1.7.1",
+  "version": "1.8.0",
   "main": "lib/dist.js",
   "types": "lib/index.d.ts",
   "files": [
@@ -36,7 +36,7 @@
     "@fortawesome/fontawesome-svg-core": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.0.1",
     "@lichess-org/chessground": "^10.5.0",
-    "@mliebelt/pgn-reader": "^1.3.0",
+    "@mliebelt/pgn-reader": "^1.3.1",
     "modaly.js": "^0.5.2",
     "mousetrap-ts": "^1.0.0",
     "smoothscroll-polyfill": "^0.4.4",

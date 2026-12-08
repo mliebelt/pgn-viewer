@@ -5,7 +5,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 I don't do "releases" in Github any more, please use `npm pack @mliebelt/pgn-viewer@1.6.0` to get the "release" directly from NPM.
 
-## Unknown version
+## 1.8.0 2026-12-08
 
 ### Changed
 
@@ -14,6 +14,7 @@ I don't do "releases" in Github any more, please use `npm pack @mliebelt/pgn-vie
 
 ### Fixed
 
+* Captures written without `x` are read, also for pawns (`bc3`, `ba8=Q`), by updating `@mliebelt/pgn-reader` to 1.3.1 (see [pgn-reader#269](https://github.com/mliebelt/pgn-reader/issues/269)). Before, such games failed with `No legal move`, e.g. game 2 of `examples/pgn/great_masters.pgn`.
 * [#804](https://github.com/mliebelt/pgn-viewer/issues/804) Flipping the board keeps inner coordinates inside the board.
 * [#416](https://github.com/mliebelt/pgn-viewer/issues/416) A line no longer breaks between move number and move, also in variations, and a move like `O-O` is never split. The distance between number and move is set by CSS now (`margin-right` of `move-number`), so it is not stretched in justified text. Own CSS that relies on `move` being `inline-block` may have to be adapted.
 * [#801](https://github.com/mliebelt/pgn-viewer/issues/801) `pgnPrint`: a move with a diagram stays in the line of the text before it (e.g. `17. f4`), only the diagram starts on its own line.
