@@ -6,7 +6,7 @@
     "pgn",
     "viewer"
   ],
-  "version": "1.7.1",
+  "version": "1.8.0",
   "main": "lib/dist.js",
   "types": "lib/index.d.ts",
   "files": [
