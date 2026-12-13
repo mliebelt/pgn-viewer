@@ -734,10 +734,15 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
 
     /** Moves Div */
     if (hasMode(PgnViewerMode.Print) || hasMode(PgnViewerMode.View) || hasMode(PgnViewerMode.Edit) || hasMode(PgnViewerMode.Puzzle)) {
-      createEle("div", id("movesId"), "moves " + that.configuration.notationLayout, null, divBoard);
+      const movesDiv = createEle("div", id("movesId"), "moves " + that.configuration.notationLayout, null, divBoard);
       if (hasMode(PgnViewerMode.Print)) {
         return;
       }
+      // #792: a click on a move jumps to it, so clicking moves fast (double / triple click) must not select
+      // the text. Selecting by dragging the mouse (to copy moves) still works.
+      movesDiv.addEventListener("mousedown", (event: MouseEvent) => {
+        if (event.detail > 1) event.preventDefault();
+      });
     }
 
     /** hints Div */
@@ -783,8 +788,9 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
       let buttons = document.getElementById(id("buttonsId"));
       if (buttons) {
         buttons.style.marginTop = `${fontSize * 1.5}px`;
-        if (boardConfig.headers) {
-          let header = document.getElementById(id("bottomHeaderId"));
+        // #808: the header elements are removed when the game has no tags (see generateHeaders)
+        let header = boardConfig.headers ? document.getElementById(id("bottomHeaderId")) : null;
+        if (header) {
           header.style.marginTop = `${fontSize * 1.5}px`;
         }
       }
@@ -2033,7 +2039,10 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
 
       let _gamesHeight = that.configuration.manyGames ? "40px" : "0";
       if (that.configuration.layout === "left" || that.configuration.layout === "right") {
-        divBoard.style.gridTemplateRows = `${_gamesHeight} auto minmax(auto, ${_boardHeight}) ${_buttonsHeight}px`;
+        // #817: in edit mode the last row holds the edit area (below the board), which is higher than the buttons.
+        // A fixed height lets it overflow the viewer, and the content after the viewer covers the comment field.
+        let _lastRow = hasMode(PgnViewerMode.Edit) ? `minmax(${_buttonsHeight}px, auto)` : `${_buttonsHeight}px`;
+        divBoard.style.gridTemplateRows = `${_gamesHeight} auto minmax(auto, ${_boardHeight}) ${_lastRow}`;
         let _movesWidth;
         if (that.configuration.movesWidth) {
           _movesWidth = that.configuration.movesWidth;

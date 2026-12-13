@@ -50,6 +50,14 @@
     display: flex;
 }
 
+/* #792: clicking a button fast (double / triple click) must not select the text of the moves or the page. */
+.pgnvjs .buttons,
+.pgnvjs .pgnvbutton,
+.pgnvjs .nagMenu {
+    -webkit-user-select: none;
+    user-select: none;
+}
+
 /** Layout styles: View */
 .pgnvjs.layout-left .games,
 .pgnvjs.layout-right .games {
@@ -118,6 +126,18 @@
 .pgnvjs.editMode.layout-left .edit {
     grid-column: 1 / 2;
     grid-row: 4 / 5;
+}
+
+/* #817: the edit area is below the board, so it is in the second column for layout right. */
+.pgnvjs.editMode.layout-right .edit {
+    grid-column: 2 / 3;
+    grid-row: 4 / 5;
+}
+
+/* #817: the last row grows with the edit area, keep the buttons at its top. */
+.pgnvjs.editMode.layout-left .buttons,
+.pgnvjs.editMode.layout-right .buttons {
+    align-self: start;
 }
 
 .pgnvjs.editMode.layout-top .edit {
