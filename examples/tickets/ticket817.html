@@ -1,0 +1,56 @@
+<!doctype html>
+<html>
+    <head lang="en">
+        <meta charset="UTF-8" />
+        <title>#817, #816: Edit mode with layout left / right overflows, the following content covers the comment field</title>
+        <script src="/lib/dist.js" type="text/javascript"></script>
+        <style>
+            .after-box {
+                background: rgba(255, 200, 200, 0.6);
+                border: 1px dashed #c00;
+                padding: 0.5em;
+            }
+        </style>
+    </head>
+    <body class="merida zeit">
+        <h3>#817: pgnEdit (layout: "left"), followed by pgnPrint</h3>
+        <p>
+            Expected: the comment field (radio buttons <i>No / Move / After</i> and the text area) is fully visible and can
+            be clicked. The print output and the red box below start <b>after</b> the editor, they never overlap it.
+        </p>
+
+        <div id="board0"></div>
+        <div id="print0"></div>
+        <div class="after-box">
+            Content after the viewers (red box). If it covers the comment field of the editor, #817 is not fixed.
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero.</p>
+            <p>Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.</p>
+            <p>Duis sagittis ipsum. Praesent mauris. Fusce nec tellus sed augue semper porta.</p>
+        </div>
+
+        <h3>#817: pgnEdit (layout: "right"), followed by content</h3>
+
+        <div id="board1"></div>
+        <div class="after-box">
+            Content after the viewer (red box). The comment field above must be fully visible and clickable.
+            <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio. Praesent libero.</p>
+            <p>Sed cursus ante dapibus diam. Sed nisi. Nulla quis sem at nibh elementum imperdiet.</p>
+        </div>
+
+        <h3>#816: pgnEdit (default layout as in the WordPress plugin: left) followed by pgnPrint</h3>
+        <p>Same as the shortcodes <code>[pgne]1. e4 e5[/pgne] [pgnp]1. d4 d5 2. c4[/pgnp]</code>.</p>
+
+        <div id="board2"></div>
+        <div id="print2"></div>
+        <div class="after-box">Content after the viewers (red box).</div>
+
+        <script>
+            let pgn = "1. e4 e5 2. Nf3 Nc6 3. Bb5 a6 4. Ba4 Nf6 5. O-O Be7 6. Re1 b5 7. Bb3 d6 8. c3 O-O";
+            PGNV.pgnEdit("board0", { pgn: pgn, layout: "left", boardSize: "360px" });
+            PGNV.pgnPrint("print0", { pgn: "1. d4 d5 2. c4 e6 3. Nc3 Nf6 4. Bg5 Be7" });
+            PGNV.pgnEdit("board1", { pgn: pgn, layout: "right", boardSize: "360px" });
+            PGNV.pgnEdit("board2", { pgn: "1. e4 e5", layout: "left" });
+            PGNV.pgnPrint("print2", { pgn: "1. d4 d5 2. c4" });
+        </script>
+    </body>
+</html>
