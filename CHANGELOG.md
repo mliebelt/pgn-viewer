@@ -5,6 +5,14 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 I don't do "releases" in Github any more, please use `npm pack @mliebelt/pgn-viewer@1.6.0` to get the "release" directly from NPM.
 
+## 1.8.1 2026-12-13
+
+### Fixed
+
+* [#817](https://github.com/mliebelt/pgn-viewer/issues/817), [#816](https://github.com/mliebelt/pgn-viewer/issues/816) `pgnEdit` with layout `left` or `right`: the edit area no longer overflows the viewer, so content after it (e.g. a `pgnPrint`) does not cover the comment field any more.
+* [#792](https://github.com/mliebelt/pgn-viewer/issues/792) Clicking the buttons or the moves fast (double / triple click) no longer selects text. Selecting moves by dragging still works.
+* [#808](https://github.com/mliebelt/pgn-viewer/issues/808) `coordsInner: false` together with `headers: true` no longer crashes for games without tags.
+
 ## 1.8.0 2026-12-08
 
 ### Changed
