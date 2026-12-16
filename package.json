@@ -22,12 +22,13 @@
   },
   "scripts": {
     "clean": "rm -fr lib/*",
-    "build": "node_modules/.bin/webpack --config webpack.prod.cjs",
+    "build": "node_modules/.bin/webpack --config webpack.prod.cjs && npm run buildtypes",
     "start": "node_modules/.bin/webpack serve --config webpack.dev.cjs",
     "server": "http-server -c-1",
     "gen_i18n": "./bin/gen-i18n.cjs",
     "test": "uvu -r tsx test",
     "buildtsc": "tsc src/**/*.ts",
+    "buildtypes": "tsc -p tsconfig.types.json && node ./bin/strip_css_imports.cjs",
     "gen_examples": "node ./bin/gen_examples.mjs",
     "prepare": "npm run build && npm test"
   },
