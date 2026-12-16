@@ -5,6 +5,16 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 I don't do "releases" in Github any more, please use `npm pack @mliebelt/pgn-viewer@1.6.0` to get the "release" directly from NPM.
 
+## Unknown version
+
+### Fixed
+
+* [#823](https://github.com/mliebelt/pgn-viewer/issues/823) Edit mode, comment field:
+  * After playing a move on the board, the field shows the comment of that move. Before, it kept the text of the previous move, and editing it could overwrite a comment.
+  * A comment is saved to the move it was entered for, also if the next move is played on the board without leaving the field first.
+  * Going back to the first move shows its comment.
+  * Clicking *Move* or *After* no longer shows the text `undefined` if the move has no such comment.
+
 ## 1.8.1 2026-12-13
 
 ### Fixed

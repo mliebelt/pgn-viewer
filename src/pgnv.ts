@@ -257,6 +257,30 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
     }
   }
 
+  /** Shows the comment of the given move in the comment field (edit mode), or clears the field if it has none. */
+  function fillComment(moveNumber: number) {
+    const tac = document.querySelector("#" + boardId + " textarea.comment") as HTMLTextAreaElement;
+    const move = that.mypgn.getMove(moveNumber);
+    if (!tac || !move) return;
+    if (move.commentAfter) {
+      (document.querySelector("#" + boardId + " input.afterComment") as HTMLInputElement).checked = true;
+    } else if (move.commentMove) {
+      (document.querySelector("#" + boardId + " input.moveComment") as HTMLInputElement).checked = true;
+    }
+    tac.value = move.commentAfter || move.commentMove || "";
+  }
+
+  /**
+   * #823 Saves a comment that is still being entered. Chessground prevents the default of mousedown, so the field keeps
+   * the focus when a move is played on the board. Has to be called before the current move changes.
+   */
+  function commitComment() {
+    const tac = document.querySelector("#" + boardId + " textarea.comment") as HTMLTextAreaElement;
+    if (tac && document.activeElement === tac) {
+      tac.blur();
+    }
+  }
+
   function createFiller(span: HTMLElement) {
     const filler = createEle("span", null, "move filler");
     filler.appendChild(document.createTextNode("... "));
@@ -392,6 +416,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
       }
     }
 
+    commitComment();
     const cur = that.currentMove;
     let primMove: PrimitiveMove = { from: from, to: to };
     if (cur) {
@@ -492,6 +517,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
         if (fenView) {
           fenView.value = move.fen;
         }
+        fillComment(that.currentMove);
         toggleColorMarker(move.turn);
         resizeLayout();
       }
@@ -1326,37 +1352,6 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
    * @param fen the fen of the move to make
    */
   function makeMove(curr: number, next: number, fen: string) {
-    /**
-     * Fills the comment field depending on which and if a comment is filled for that move.
-     */
-    function fillComment(moveNumber: number) {
-      let myMove = that.mypgn.getMove(moveNumber);
-      if (!~myMove) return;
-      if (myMove.commentAfter) {
-        let ac = document.querySelector("#" + boardId + " input.afterComment") as HTMLInputElement;
-        ac.checked = true;
-        let tac = document.querySelector("#" + boardId + " textarea.comment") as HTMLTextAreaElement;
-        tac.value = myMove.commentAfter;
-      } else if (myMove.commentMove) {
-        let imc = document.querySelector("#" + boardId + " input.moveComment") as HTMLInputElement;
-        imc.checked = true;
-        let tac = document.querySelector("#" + boardId + " textarea.comment") as HTMLTextAreaElement;
-        if (tac) {
-          tac.value = myMove.commentMove;
-        }
-      } else {
-        try {
-          let tac = document.querySelector("#" + boardId + " textarea.comment") as HTMLTextAreaElement;
-          if (tac) {
-            tac.value = "";
-          }
-        } catch (err) {
-          console.log("tac: " + "#" + boardId + " textarea.comment");
-          console.log(err);
-        }
-      }
-    }
-
     function handlePromotion(aMove: PgnReaderMove) {
       if (!aMove) return;
       if (aMove.notation.promotion) {
@@ -1413,7 +1408,8 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
         turnColor: col,
         check: chess.inCheck(),
       });
-      if (next) {
+      // The first move has the index 0.
+      if (next !== undefined && next !== null) {
         fillComment(next);
       } else {
         fillGameComment();
@@ -1869,7 +1865,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
               text = that.mypgn.getMove(that.currentMove).commentMove;
             }
             let btac = document.querySelector("#" + boardId + " textarea.comment") as HTMLTextAreaElement;
-            btac.value = text;
+            btac.value = text || "";
           };
         }
         if (that.currentMove === undefined || that.currentMove === null) {
