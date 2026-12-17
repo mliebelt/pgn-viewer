@@ -59,6 +59,8 @@ There are five different kind of usages:
 * `PGNV.pgnPrint` will just show a whole chess game, without any interaction possible.
 * `PGNV.pgnPuzzle` lets you solve a puzzle. If you play the right move of the underlying pgn, the opponent's move is played automatically and it is your turn again. Only the already played moves are shown to the user. The mode is new and the plan is to develop it further (e.g. giving hints)
 
+`PGNV.version` is the version of the library that is running in the page, e.g. `1.8.3`. Please add it to bug reports.
+
 There is at the moment no way to save a game that was edited in `pgnEdit` mode. But you may at least copy the whole notation, and insert it again in the HTML code of your web page.
 
 ## Running the tests

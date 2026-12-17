@@ -1,5 +1,7 @@
 const path = require('path');
+const { DefinePlugin } = require('webpack');
 const CompressionPlugin = require('compression-webpack-plugin');
+const { version } = require('./package.json');
 //const BundleAnalyzerPlugin = require('webpack-bundle-analyzer').BundleAnalyzerPlugin;
 
 module.exports = {
@@ -7,6 +9,8 @@ module.exports = {
     plugins: [
         //new BundleAnalyzerPlugin(),
         new CompressionPlugin(),
+        // #797: `PGNV.version`, see src/index.ts
+        new DefinePlugin({ __PGNV_VERSION__: JSON.stringify(version) }),
     ],
     output: {
         filename: 'dist.js',

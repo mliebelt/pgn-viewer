@@ -136,4 +136,10 @@ let pgnPuzzle = function (boardId:string, configuration:PgnViewerConfiguration) 
     return {base, board}
 }
 
-export {pgnBoard, pgnEdit, pgnBase, pgnPrint, pgnView, pgnPuzzle}
+// Replaced by the build with the version of package.json (DefinePlugin in webpack.common.cjs).
+declare const __PGNV_VERSION__: string
+
+/** The version of pgn-viewer, e.g. `1.8.3`. */
+const version: string = __PGNV_VERSION__
+
+export {pgnBoard, pgnEdit, pgnBase, pgnPrint, pgnView, pgnPuzzle, version}
