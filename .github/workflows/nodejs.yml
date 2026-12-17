@@ -1,4 +1,4 @@
-# Install from the lockfile, build, and run tests for each supported Node version.
+# Install from the lockfile, build, run tests, and check the package contents for each supported Node version.
 name: Node CI
 
 on:
@@ -29,3 +29,6 @@ jobs:
           npm run test
         env:
           CI: true
+      - name: Check that the package contains the types
+        run: |
+          npm pack --dry-run --ignore-scripts --json | grep '"path": "lib/index.d.ts"'
