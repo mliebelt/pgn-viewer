@@ -5,6 +5,12 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 I don't do "releases" in Github any more, please use `npm pack @mliebelt/pgn-viewer@1.6.0` to get the "release" directly from NPM.
 
+## Unknown version
+
+### Fixed
+
+* [#790](https://github.com/mliebelt/pgn-viewer/issues/790) `hideMovesBefore` together with `startPlay` works again in view and edit mode, by updating `@mliebelt/pgn-reader` to 1.3.2. Before, most games failed with a `TypeError`. The game starts with the move `startPlay`, and the board shows the position before it. If that move is not in the main line, the whole game is shown.
+
 ## 1.8.2 2026-12-16
 
 ### Fixed
