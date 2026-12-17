@@ -1,0 +1,23 @@
+<!doctype html>
+<html>
+    <head lang="en">
+        <meta charset="UTF-8" />
+        <title>#830: Variation of the second move</title>
+        <script src="/lib/dist.js" type="text/javascript"></script>
+    </head>
+    <body class="merida zeit">
+        <h3>#830: a variation is shown after the move it replaces</h3>
+        <p>Expected: <code>1. e4 e5 (1... c5 2. Nf3 d6) (1... e6 2. d4) 2. Nf3</code></p>
+        <div id="board1"></div>
+        <p>The same with <code>notationLayout: "list"</code>:</p>
+        <div id="board2"></div>
+        <p>In edit mode: click <code>e4</code> and play <code>d5</code> on the board, the new variation is shown after <code>e5</code> and its other variations.</p>
+        <div id="board3"></div>
+        <script>
+            const pgn = "1. e4 e5 (1... c5 2. Nf3 d6) (1... e6 2. d4) 2. Nf3 *";
+            PGNV.pgnView("board1", { pgn: pgn, layout: "left", boardSize: "300px", width: "600px" });
+            PGNV.pgnView("board2", { pgn: pgn, layout: "left", boardSize: "300px", width: "600px", notationLayout: "list" });
+            PGNV.pgnEdit("board3", { pgn: pgn, layout: "left", boardSize: "300px", width: "600px" });
+        </script>
+    </body>
+</html>

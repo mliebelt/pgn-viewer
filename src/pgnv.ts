@@ -1110,7 +1110,8 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
       //     movesDiv.appendChild(createEle('div', null, "variations", null, movesDiv))
       // }
       function findLastVariantOfMove(move: PgnReaderMove) {
-        let _ind = move.prev ? that.mypgn.getMove(move.prev).next : that.mypgn.getFirstMove().index;
+        // #830 The first move has the index 0.
+        let _ind = typeof move.prev === "number" ? that.mypgn.getMove(move.prev).next : that.mypgn.getFirstMove().index;
         let _ele = moveSpan(_ind);
         let _next = _ele.nextSibling;
         // @ts-ignore

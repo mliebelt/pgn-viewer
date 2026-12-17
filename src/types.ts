@@ -69,7 +69,7 @@ export type PgnViewerConfiguration = {
     movesWidth?:string,
     movesHeight?:string,
     width?:string,
-    startPlay?:number,
+    startPlay?:number | string,
     hideMovesBefore?:boolean,
     showResult?: boolean,
     colorMarker?:string,

@@ -11,6 +11,8 @@ I don't do "releases" in Github any more, please use `npm pack @mliebelt/pgn-vie
 
 * [#826](https://github.com/mliebelt/pgn-viewer/issues/826) TypeScript declarations are part of the package now: the build creates them in `lib/`, so the `types` entry of `package.json` (`lib/index.d.ts`) points to an existing file.
 * [#790](https://github.com/mliebelt/pgn-viewer/issues/790) `hideMovesBefore` together with `startPlay` works again in view and edit mode, by updating `@mliebelt/pgn-reader` to 1.3.2. Before, most games failed with a `TypeError`. The game starts with the move `startPlay`, and the board shows the position before it. If that move is not in the main line, the whole game is shown.
+* [#830](https://github.com/mliebelt/pgn-viewer/issues/830) A variation of the second move is shown after the move it replaces: `1. e4 e5 (1... c5)`. Before, it was shown one move too early: `1. e4 (1... c5) e5`.
+* Type of `startPlay` in `PgnViewerConfiguration`: a move or a FEN as string is allowed as well, not only a number.
 
 ## 1.8.2 2026-12-16
 
