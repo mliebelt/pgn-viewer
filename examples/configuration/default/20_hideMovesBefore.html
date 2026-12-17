@@ -27,9 +27,9 @@
     PGNV.pgnView("board1", {pgn: pgn, hideMovesBefore: true})
     PGNV.pgnView("board2", {pgn: pgn, startPlay: 2})
     PGNV.pgnEdit("board3", {pgn: pgn, startPlay: 'Nf3', hideMovesBefore: true})
-    PGNV.pgnView("board4", {pgn: pgn, startPlay: 'd4', hideMovesBefore: true}) // does not work for variants
-    PGNV.pgnView("board5", {pgn: pgn, startPlay: 100, hideMovesBefore: true}) // does not work for missing moves
-    PGNV.pgnView("board6", {pgn: pgn, startPlay: 'a3', hideMovesBefore: true}) // does not work for missing moves
+    PGNV.pgnView("board4", {pgn: pgn, startPlay: 'd4', hideMovesBefore: true}) // only in a variation: the whole game is shown
+    PGNV.pgnView("board5", {pgn: pgn, startPlay: 100, hideMovesBefore: true}) // no such move: the whole game is shown
+    PGNV.pgnView("board6", {pgn: pgn, startPlay: 'a3', hideMovesBefore: true}) // no such move: the whole game is shown
 </script>
 </body>
 </html>
