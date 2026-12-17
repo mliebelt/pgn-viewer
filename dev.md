@@ -36,8 +36,9 @@ Do the following steps to have pgn-viewer build:
 
 ### Adding Locales
 
-This is only necessary if you want to add a locale, or change the list of locales in `pgn-viewer/.npmrc`.
+This is only necessary if you want to add a locale. The locales are part of the source code, there is no generator for them.
 
-* Go to the file `.npmrc` and change the list of locales.
-* Ensure that you have created local files named `<locale>.ts`. Copy to do that the file `locales/en.ts`. Essential are the strings beginning with `chess` for the figure names, and `buttons` for the button title. NAGs are currently only used in the editor.
-* Run at the end `npm run gen_i18n` in directory `modules/pgn-viewer` before running `npm run build` to create a new version.
+* Create the file `src/locales/<locale>.ts`. Copy to do that the file `src/locales/en.ts`. Essential are the strings beginning with `chess` for the figure names, and `buttons` for the button title. NAGs are currently only used in the editor.
+* Add the locale to `SupportedLocales` in `src/types.ts`.
+* Add the import and the locale to the lists in `src/i18n/i18n-util.ts` and `src/i18n/i18n-util.sync.ts` (ignore the comment there that the files are generated).
+* Run `npm run build` to create a new version.
