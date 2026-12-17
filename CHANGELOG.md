@@ -5,6 +5,12 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 I don't do "releases" in Github any more, please use `npm pack @mliebelt/pgn-viewer@1.6.0` to get the "release" directly from NPM.
 
+## Unknown version
+
+### Added
+
+* [#797](https://github.com/mliebelt/pgn-viewer/issues/797) `PGNV.version`: the version of pgn-viewer, also available with `import { version } from "@mliebelt/pgn-viewer"`. The Configurator shows it.
+
 ## 1.8.3 2026-12-17
 
 ### Fixed

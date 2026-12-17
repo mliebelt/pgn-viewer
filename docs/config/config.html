@@ -81,6 +81,13 @@
 <body>
 
 <h1>Configuration Builder</h1>
+<div class="text" id="pgnv_version"></div>
+<script>
+    // Older versions of the library do not provide the version
+    if (PGNV.version) {
+        document.getElementById('pgnv_version').textContent = 'pgn-viewer ' + PGNV.version;
+    }
+</script>
 
 
 <div id="config">
