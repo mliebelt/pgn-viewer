@@ -30,4 +30,5 @@ jobs:
         env:
           CI: true
       - name: Check that the package contains the types
-        run: npm pack --dry-run --ignore-scripts --json | grep '"path": "lib/index.d.ts"'
+        run: |
+          npm pack --dry-run --ignore-scripts --json | grep '"path": "lib/index.d.ts"'
