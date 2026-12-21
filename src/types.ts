@@ -23,6 +23,8 @@ export enum Layout {
     Right = 'right',
     Top = 'top',
     Bottom = 'bottom',
+    /** Board top left, moves as grid (one row per move pair) top right, big buttons below the board, comments below all. */
+    Lichess = 'lichess',
 }
 export type Color = 'white' | 'black'
 export type ShortColor = 'w' | 'b'
@@ -64,6 +66,8 @@ export type PgnViewerConfiguration = {
     timerTime?: number,
     pieceStyle?:PieceStyle,
     notationLayout?:'inline' | 'list' | 'allList',
+    /** The buttons shown in view and edit mode, in this order. Default: all of them, for layout `lichess` only `first`, `prev` and `next`. */
+    viewButtons?:ViewButton[],
     timeAnnotation?:TimeAnnotation,
     boardSize?:string,
     movesWidth?:string,
@@ -92,7 +96,9 @@ export type PgnViewerConfiguration = {
     hints?: Map<string, string[]>
 }
 
-export type PgnViewerID = 'bottomHeaderId' | 'topHeaderId' | 'innerBoardId' | 'movesId' | 'buttonsId' | 'fenId' | 'colorMarkerId' | 'hintsId'
+export type ViewButton = 'flipper' | 'first' | 'prev' | 'next' | 'play' | 'last'
+
+export type PgnViewerID = 'bottomHeaderId' | 'topHeaderId' | 'innerBoardId' | 'movesId' | 'buttonsId' | 'fenId' | 'colorMarkerId' | 'hintsId' | 'variationButtonsId' | 'commentsId'
 
 export type PrimitiveMove = {
     from: Field,

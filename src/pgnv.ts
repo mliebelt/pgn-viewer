@@ -42,7 +42,7 @@ import { ParseTree } from "@mliebelt/pgn-parser";
 import { i18next } from "./i18n";
 import Timer from "./timer";
 import resizeHandle from "./resize";
-import { Base, Layout, PgnViewerConfiguration, PgnViewerMode, PieceStyle, PrimitiveMove, ShortColor, SupportedLocales, TagKeys, Tags, Theme } from "./types";
+import { Base, Layout, PgnViewerConfiguration, PgnViewerMode, PieceStyle, PrimitiveMove, ShortColor, SupportedLocales, TagKeys, Tags, Theme, ViewButton } from "./types";
 import { pgnEdit } from ".";
 
 import Modaly from "modaly.js";
@@ -96,6 +96,8 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
       fenId: boardId + "Fen",
       colorMarkerId: boardId + "ColorMarker",
       hintsId: boardId + "Hints",
+      variationButtonsId: boardId + "VariationButtons",
+      commentsId: boardId + "Comments",
     },
   };
   // #128: Accessing an undeclared global is an error in strict mode, so check before.
@@ -111,6 +113,10 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
   let theme = that.configuration.theme || Theme.Default;
   function hasMode(mode: PgnViewerMode) {
     return that.configuration.mode === mode;
+  }
+  /** Layout lichess: moves as grid, big buttons below the board, buttons for the alternatives, comments below all. */
+  function isLichess() {
+    return that.configuration.layout === Layout.Lichess && !hasMode(PgnViewerMode.Print);
   }
   function possibleMoves(fen: string): Map<Field, Field[]> {
     return that.mypgn.possibleMoves(fen);
@@ -240,6 +246,10 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
         game.gameComment = undefined;
       }
     }
+    if (isLichess()) {
+      updateCommentsPanel(that.currentMove);
+      return;
+    }
     const movesDiv = document.getElementById(id("movesId"));
     if (!movesDiv) return;
     movesDiv.querySelector(":scope > .gameComment")?.remove();
@@ -360,8 +370,10 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
       }
     }
 
+    if (!element) return;
     const node = element;
-    const movesNode = node.parentElement;
+    const movesNode = isLichess() ? document.getElementById(id("movesId")) : node.parentElement;
+    if (!movesNode) return;
     scrollParentToChild(movesNode, node);
   }
 
@@ -468,7 +480,10 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
           pieces.set(ep_field, null);
           that.board.setPieces(pieces);
         }
-        if (moveSpan(that.currentMove) === null) {
+        if (isLichess()) {
+          // The grid has to be rebuilt: a new move may open a row or a variation.
+          regenerateMoves(that.mypgn.getMoves());
+        } else if (moveSpan(that.currentMove) === null) {
           generateMove(that.currentMove, null, move, move.prev, document.getElementById(id("movesId")), []);
         }
         unmarkMark(that.currentMove);
@@ -586,16 +601,22 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
 
     // Generates the view buttons (only)
     function generateViewButtons(buttonDiv: HTMLElement) {
-      [
-        ["flipper", "fa-rotate"],
-        ["first", "fa-fast-backward"],
-        ["prev", "fa-step-backward"],
-        ["next", "fa-step-forward"],
-        ["play", "fa-play-circle"],
-        ["last", "fa-fast-forward"],
-      ].forEach(function (entry: [string, string]) {
-        addButton(entry, buttonDiv);
-      });
+      const icons: Record<ViewButton, string> = {
+        flipper: "fa-rotate",
+        first: "fa-fast-backward",
+        prev: "fa-step-backward",
+        next: "fa-step-forward",
+        play: "fa-play-circle",
+        last: "fa-fast-forward",
+      };
+      const allButtons = Object.keys(icons) as ViewButton[];
+      const defaultButtons: ViewButton[] = isLichess() ? ["first", "prev", "next"] : allButtons;
+      const buttons = Array.isArray(that.configuration.viewButtons) ? that.configuration.viewButtons : defaultButtons;
+      buttons
+        .filter((name) => icons[name])
+        .forEach(function (name) {
+          addButton([name, icons[name]], buttonDiv);
+        });
     }
     // Generates the edit buttons (only)
     function generateEditButtons(buttonDiv: HTMLElement) {
@@ -727,6 +748,10 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
       if (that.configuration.colorMarker) {
         createEle("div", id("colorMarkerId"), "colorMarker" + " " + that.configuration.colorMarker, theme, buttonsBoardDiv);
       }
+      if (isLichess()) {
+        createEle("div", id("variationButtonsId"), "variationButtons", theme, divBoard);
+        createEle("div", id("commentsId"), "commentsPanel", theme, divBoard);
+      }
     }
     if (hasMode(PgnViewerMode.Board)) {
       if (that.configuration.colorMarker) {
@@ -760,7 +785,8 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
 
     /** Moves Div */
     if (hasMode(PgnViewerMode.Print) || hasMode(PgnViewerMode.View) || hasMode(PgnViewerMode.Edit) || hasMode(PgnViewerMode.Puzzle)) {
-      const movesDiv = createEle("div", id("movesId"), "moves " + that.configuration.notationLayout, null, divBoard);
+      const notationLayout = isLichess() ? "lichess" : that.configuration.notationLayout;
+      const movesDiv = createEle("div", id("movesId"), "moves " + notationLayout, null, divBoard);
       if (hasMode(PgnViewerMode.Print)) {
         return;
       }
@@ -802,7 +828,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
     if (!boardConfig.coordsInner) {
       right -= fontSize / 1.5 + 2;
       let moves = document.getElementById(id("movesId"));
-      if (that.configuration.layout === "left") {
+      if (that.configuration.layout === "left" || that.configuration.layout === "lichess") {
         moves.style.marginLeft = `${fontSize / 1.5}px`;
       }
     }
@@ -1262,6 +1288,198 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
   }
 
   /**
+   * Layout lichess: creates the element for one move (same id and structure as in `generateMove`, so marking,
+   * scrolling and NAG editing work unchanged). Comments are not shown here, but in the comments panel.
+   */
+  function createGridMove(move: PgnReaderMove, father: HTMLElement): HTMLElement {
+    let clAttr = "";
+    if (move.variationLevel > 0) {
+      clAttr += " var var" + move.variationLevel;
+    }
+    if (move.turn == "w") {
+      clAttr += " white";
+    }
+    if (move.commentMove || move.commentAfter) {
+      clAttr += " hasComment";
+    }
+    const moveEle = createEle("move" as keyof HTMLElementTagNameMap, id("movesId") + move.index, clAttr.trim(), null, father);
+    regenerateMoveSpan(moveEle, move);
+    if (that.configuration.timeAnnotation && move.commentDiag && move.commentDiag.clk) {
+      const clockSpan = generateCommentSpan(move.commentDiag.clk, that.configuration.timeAnnotation?.class || "timeNormal");
+      if (that.configuration.timeAnnotation.colorClass) {
+        clockSpan.style.color = that.configuration.timeAnnotation.colorClass;
+      }
+      moveEle.appendChild(clockSpan);
+    }
+    moveEle.addEventListener("click", function (event: Event) {
+      makeMove(that.currentMove, move.index, move.fen);
+      event.stopPropagation();
+    });
+    return moveEle;
+  }
+
+  /** Layout lichess: the alternatives of a move, if they are not deleted. */
+  function alternativesOf(move: PgnReaderMove): PgnReaderMove[] {
+    return (move.variations || []).filter((v) => v && !that.mypgn.isDeleted(v.index));
+  }
+
+  /** Layout lichess: the next move in the same line, or null. */
+  function nextInLine(move: PgnReaderMove): PgnReaderMove | null {
+    if (typeof move.next !== "number") return null;
+    const next = that.mypgn.getMove(move.next);
+    return next && !that.mypgn.isDeleted(next.index) ? next : null;
+  }
+
+  /**
+   * Layout lichess: the moves as grid, one row per move pair (number, white, black). Variations are shown in a row of
+   * their own (over the whole width) after the move they replace, inline and nested in brackets.
+   */
+  function regenerateMovesGrid(movesDiv: HTMLElement) {
+    // Puzzle mode shows only the moves played so far
+    const shown = (move: PgnReaderMove) => !hasMode(PgnViewerMode.Puzzle) || move.index <= that.currentMove;
+
+    function numberCell(move: PgnReaderMove) {
+      const num = createEle("move-number" as keyof HTMLElementTagNameMap, null, null, null, movesDiv);
+      num.setAttribute("data-value", String(move.moveNumber));
+      num.appendChild(document.createTextNode(String(move.moveNumber)));
+    }
+    function fillerCell() {
+      const filler = createEle("span", null, "filler", null, movesDiv);
+      filler.appendChild(document.createTextNode("\u2026"));
+    }
+    function inlineNumber(move: PgnReaderMove, father: HTMLElement) {
+      const num = createEle("move-number" as keyof HTMLElementTagNameMap, null, null, null, father);
+      num.setAttribute("data-value", String(move.moveNumber));
+      num.appendChild(document.createTextNode(move.moveNumber + (move.turn == "w" ? "." : "...") + "\u2060"));
+    }
+    function renderInline(first: PgnReaderMove, father: HTMLElement) {
+      let move = first;
+      let needsNumber = true;
+      while (move && shown(move)) {
+        if (move.turn == "w" || needsNumber) {
+          inlineNumber(move, father);
+        }
+        createGridMove(move, father);
+        needsNumber = false;
+        const alternatives = alternativesOf(move);
+        alternatives.forEach((alt) => {
+          if (!shown(alt)) return;
+          const sub = createEle("span", null, "subVariation", null, father);
+          sub.appendChild(document.createTextNode("("));
+          renderInline(alt, sub);
+          sub.appendChild(document.createTextNode(")"));
+          needsNumber = true;
+        });
+        move = nextInLine(move);
+      }
+    }
+
+    let move = that.mypgn.getFirstMove();
+    if (move && that.mypgn.isDeleted(move.index)) move = null;
+    let rowOpen = false; // the white move of the row is shown, the black one is missing
+    while (move && shown(move)) {
+      if (move.turn == "w") {
+        numberCell(move);
+        createGridMove(move, movesDiv);
+        rowOpen = true;
+      } else {
+        if (!rowOpen) {
+          numberCell(move);
+          fillerCell();
+        }
+        createGridMove(move, movesDiv);
+        rowOpen = false;
+      }
+      const alternatives = alternativesOf(move).filter(shown);
+      if (alternatives.length > 0) {
+        if (rowOpen) {
+          fillerCell();
+          rowOpen = false;
+        }
+        const variations = createEle("div", null, "alternatives", null, movesDiv);
+        alternatives.forEach((alt) => {
+          renderInline(alt, createEle("div", null, "altLine", null, variations));
+        });
+      }
+      move = nextInLine(move);
+    }
+    if (that.configuration.showResult) {
+      const endGame = that.mypgn.getEndGame();
+      const span = createEle("span", id("movesId") + "Result", "move result", theme, movesDiv);
+      span.textContent = endGame ? endGame : "*";
+    }
+  }
+
+  /**
+   * Layout lichess: if the next move has alternatives, each of the possible next moves gets a button of its own.
+   * @param current the current move (null or undefined: start position)
+   */
+  function updateVariationButtons(current: number) {
+    const div = document.getElementById(id("variationButtonsId"));
+    if (!div) return;
+    clearChilds(div);
+    if (hasMode(PgnViewerMode.Puzzle)) return;
+    let nextMove: PgnReaderMove | null = null;
+    try {
+      if (current === null || current === undefined) {
+        nextMove = that.mypgn.getFirstMove();
+      } else {
+        const cur = that.mypgn.getMove(current);
+        nextMove = cur ? nextInLine(cur) : null;
+      }
+    } catch (err) {
+      return; // no game loaded (yet)
+    }
+    if (!nextMove || that.mypgn.isDeleted(nextMove.index)) return;
+    const candidates = [nextMove, ...alternativesOf(nextMove)];
+    if (candidates.length < 2) return;
+    const l_theme = ["green", "blue"].indexOf(theme) >= 0 ? theme : "default";
+    candidates.forEach((candidate, i) => {
+      const button = createEle("span", null, "pgnvbutton varbutton" + (i === 0 ? " mainline" : ""), l_theme, div);
+      inlineMoveNumber(candidate, button);
+      regenerateMoveSpan(button, candidate);
+      button.setAttribute("title", (i === 0 ? t("buttons:next") + ": " : "") + that.mypgn.san(candidate));
+      button.addEventListener("click", function () {
+        makeMove(that.currentMove, candidate.index, candidate.fen);
+      });
+    });
+
+    function inlineMoveNumber(move: PgnReaderMove, father: HTMLElement) {
+      const num = createEle("move-number" as keyof HTMLElementTagNameMap, null, null, null, father);
+      num.appendChild(document.createTextNode(move.moveNumber + (move.turn == "w" ? "." : "...") + "\u2060"));
+    }
+  }
+
+  /**
+   * Layout lichess: shows the comments of the current move (or the game comment at the start) below everything.
+   * @param current the current move (null or undefined: start position)
+   */
+  function updateCommentsPanel(current: number) {
+    const div = document.getElementById(id("commentsId"));
+    if (!div) return;
+    clearChilds(div);
+    const add = (text: string, clazz: string) => {
+      if (text && typeof text === "string" && text.trim()) {
+        createEle("p", null, "comment " + clazz, null, div).appendChild(document.createTextNode(text.trim()));
+      }
+    };
+    try {
+      if (current === null || current === undefined) {
+        add(that.mypgn.getGameComment()?.comment, "gameComment");
+      } else {
+        const move = that.mypgn.getMove(current);
+        if (move) {
+          add(move.commentMove, "moveComment");
+          add(move.commentAfter, "afterComment");
+        }
+      }
+    } catch (err) {
+      // no game loaded (yet)
+    }
+    div.classList.toggle("empty", div.childNodes.length === 0);
+  }
+
+  /**
    * Unmark all marked moves, mark the next one.
    * @param next the next move number
    */
@@ -1297,6 +1515,10 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
       ["next", "play", "last"].forEach(function (name) {
         addClass(divBoard.querySelector("div.buttons > ." + name) as HTMLElement, "gray");
       });
+    }
+    if (isLichess()) {
+      updateVariationButtons(next);
+      updateCommentsPanel(next);
     }
     // Update the drop-down for NAGs
     try {
@@ -1460,6 +1682,10 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
 
     const movesDiv = document.getElementById(id("movesId"));
     movesDiv.innerHTML = "";
+    if (isLichess()) {
+      regenerateMovesGrid(movesDiv);
+      return;
+    }
     let prev = null;
     handleGameComment(movesDiv, that.mypgn.getGameComment());
     const varStack: HTMLElement[] = [];
@@ -1833,6 +2059,19 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
           let text = commentText();
           let checkedElement = document.querySelector("#" + "comment" + id("buttonsId") + " :checked");
           let checked = checkedElement ? (checkedElement as HTMLTextAreaElement).value : "after";
+          if (isLichess()) {
+            // The comments are not part of the moves grid, but shown in the comments panel.
+            const commentedMove = that.mypgn.getMove(that.currentMove);
+            const trimmed = tac.value.trim();
+            if (checked === "move") {
+              commentedMove.commentMove = trimmed ? text : undefined;
+            } else {
+              commentedMove.commentAfter = trimmed ? text : undefined;
+            }
+            moveSpan(that.currentMove)?.classList.toggle("hasComment", !!(commentedMove.commentMove || commentedMove.commentAfter));
+            updateCommentsPanel(that.currentMove);
+            return;
+          }
           let currentEle = moveSpan(that.currentMove);
           let nextEle = currentEle.nextElementSibling;
           if (!nextEle) {
@@ -1881,6 +2120,7 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
           timer.start();
         }
         const playButton = document.getElementById(id("buttonsId") + "play");
+        if (!playButton) return;
         let clString = (playButton.childNodes[0] as HTMLElement).getAttribute("class");
         if (clString.indexOf("play") < 0) {
           // has the stop button
@@ -2018,7 +2258,8 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
 
     // View and edit mode
     if (!hasMode(PgnViewerMode.Puzzle)) {
-      let _buttonFontSize = Math.max(10, parseInt(_boardHeight) / 24);
+      // Layout lichess has big buttons
+      let _buttonFontSize = isLichess() ? Math.max(16, parseInt(_boardHeight) / 15) : Math.max(10, parseInt(_boardHeight) / 24);
       let _buttonsHeight = document.getElementById(id("buttonsId")).offsetHeight;
       if (_buttonsHeight < 20) {
         _buttonsHeight += _buttonFontSize;
@@ -2035,7 +2276,9 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
       }
 
       let _gamesHeight = that.configuration.manyGames ? "40px" : "0";
-      if (that.configuration.layout === "left" || that.configuration.layout === "right") {
+      if (isLichess()) {
+        lichessGrid(_gamesHeight, _boardHeight, _boardWidth);
+      } else if (that.configuration.layout === "left" || that.configuration.layout === "right") {
         // #817: in edit mode the last row holds the edit area (below the board), which is higher than the buttons.
         // A fixed height lets it overflow the viewer, and the content after the viewer covers the comment field.
         let _lastRow = hasMode(PgnViewerMode.Edit) ? `minmax(${_buttonsHeight}px, auto)` : `${_buttonsHeight}px`;
@@ -2077,6 +2320,11 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
     } else {
       //puzzle mode
       let _gamesHeight = that.configuration.manyGames ? "40px" : "0";
+      if (isLichess()) {
+        lichessGrid(_gamesHeight, _boardHeight, _boardWidth);
+        recomputeCoordsFonts(that.boardConfig, document.getElementById(id("innerBoardId")));
+        return;
+      }
       let _movesHeight: number;
       if (that.configuration.movesHeight) {
         _movesHeight = parseInt(that.configuration.movesHeight);
@@ -2094,6 +2342,29 @@ let pgnBase = function (boardId: string, configuration: PgnViewerConfiguration) 
       divBoard.style.gridTemplateColumns = _boardWidth;
 
       recomputeCoordsFonts(that.boardConfig, document.getElementById(id("innerBoardId")));
+    }
+  }
+
+  /**
+   * Layout lichess: board and moves side by side, below the board the buttons and the alternatives, below all the
+   * comments (and in edit mode the edit area). See the grid areas in pgnvjs.css.
+   */
+  function lichessGrid(gamesHeight: string, boardHeight: string, boardWidth: string) {
+    const divBoard = document.getElementById(boardId);
+    let movesWidth: string;
+    if (that.configuration.movesWidth) {
+      movesWidth = that.configuration.movesWidth;
+    } else if (that.configuration.width && parseInt(that.configuration.width) > parseInt(boardWidth)) {
+      movesWidth = `${parseInt(that.configuration.width) - parseInt(boardWidth)}px`;
+    } else {
+      movesWidth = `${Math.round(parseInt(boardWidth) * 0.8)}px`;
+    }
+    divBoard.style.gridTemplateRows = `${gamesHeight} auto minmax(auto, ${boardHeight}) auto auto auto auto`;
+    divBoard.style.gridTemplateColumns = `${boardWidth} ${movesWidth}`;
+    divBoard.style.width = `${parseInt(boardWidth) + parseInt(movesWidth)}px`;
+    const varButtons = document.getElementById(id("variationButtonsId"));
+    if (varButtons) {
+      varButtons.style.fontSize = `${Math.max(13, Math.round(parseInt(boardWidth) / 24))}px`;
     }
   }
 

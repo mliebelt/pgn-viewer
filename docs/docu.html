@@ -177,13 +177,15 @@
                         <tr>
                             <td>
                                 <code class="js plain">layout</code>
-                                <p>Layout of the board and moves. Available are: <code class="js string">left, right, top, bottom</code></p>
+                                <p>Layout of the board and moves. Available are: <code class="js string">left, right, top, bottom, lichess</code></p>
                             </td>
                             <td>no</td>
                             <td>top</td>
                             <td>
                                 Denotes the layout of the board relevant to the moves. top is board over moves, left is board on the left, and moves on the
-                                right ...
+                                right ... lichess is board top left, the moves as grid (one row per move pair, variations in a row of their own) top right,
+                                big buttons below the board (by default only first, previous and next). If the next move has alternatives, each possible
+                                next move gets a button of its own. The comments of the current move are shown below everything (and not between the moves).
                             </td>
                             <td><a href="examples.html#1200">Layout Examples (and following)</a></td>
                         </tr>
@@ -236,6 +238,17 @@
                             <td>-</td>
                             <td>Set the height of the moves div. Automatic computed with layout left and right, only relevant for layout top and bottom.</td>
                             <td>NOT THERE</td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <code class="js plain">viewButtons</code>
+                                <p>The buttons shown in view and edit mode.</p>
+                            </td>
+                            <td>no</td>
+                            <td>all (layout lichess: <code class="js string">first, prev, next</code>)</td>
+                            <td>List of the buttons, in this order. Available are: <code class="js string">flipper, first, prev, next, play, last</code>.
+                                Example: <code class="js plain">viewButtons: ['first', 'prev', 'next', 'last']</code></td>
+                            <td>-</td>
                         </tr>
                         <tr>
                             <td>
