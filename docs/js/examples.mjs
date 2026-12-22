@@ -629,4 +629,26 @@ examples["1208"] = {
     }
 };
 
+examples["1209"] = {
+    desc: "Shows a game in layout lichess: board top left, the moves as grid (one row per move pair) top right, big buttons below the board. If the next move has alternatives, each possible next move gets a button of its own. The comments of the current move are shown below everything. Option viewButtons selects the buttons and their order.",
+    html: '<div id="board2"></div>',
+    name: "Layout lichess",
+    jsStr: "var pgn = \"1. e4 e5 2. Nf3 Nc6  ...  24. Bxe7# 1-0\";\npgnv = PGNV.pgnView(\"board2\", {pgn: pgn, layout: 'lichess', boardSize: '400px', viewButtons: ['flipper', 'first', 'prev', 'next', 'last']});",
+    jsFn: function() {
+        var pgn = "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 { The Evans Gambit } Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O d3 8. Qb3 Qf6 9. e5 Qg6 10. Re1 Nge7 11. Ba3 b5 12. Qxb5 Rb8 13. Qa4 Bb6 14. Nbd2 Bb7 15. Ne4 Qf5 16. Bxd3 Qh5 17. Nf6+ gxf6 18. exf6 Rg8 19. Rad1 Qxf3 20. Rxe7+ Nxe7 21. Qxd7+ Kxd7 ( 21... Kf8 22. Qxe7# ) 22. Bf5+ { double check } Ke8 ( 22... Kc6 23. Bd7# ) 23. Bd7+ Kf8 ( 23... Kd8 24. Bxe7# ) 24. Bxe7# 1-0";
+        pgnv = PGNV.pgnView("board2", {pgn: pgn, layout: 'lichess', boardSize: '400px', viewButtons: ['flipper', 'first', 'prev', 'next', 'last']});
+    }
+};
+
+examples["1210"] = {
+    desc: "Shows a game in layout lichess in edit mode. Comments entered in the edit area are shown in the comments panel below.",
+    html: '<div id="board2"></div>',
+    name: "Layout lichess in edit mode",
+    jsStr: "var pgn = \"1. e4 e5 2. Nf3 Nc6  ...  24. Bxe7# 1-0\";\npgnv = PGNV.pgnEdit(\"board2\", {pgn: pgn, layout: 'lichess', boardSize: '400px'});",
+    jsFn: function() {
+        var pgn = "1. e4 e5 2. Nf3 Nc6 3. Bc4 Bc5 4. b4 { The Evans Gambit } Bxb4 5. c3 Ba5 6. d4 exd4 7. O-O d3 8. Qb3 Qf6 9. e5 Qg6 10. Re1 Nge7 11. Ba3 b5 12. Qxb5 Rb8 13. Qa4 Bb6 14. Nbd2 Bb7 15. Ne4 Qf5 16. Bxd3 Qh5 17. Nf6+ gxf6 18. exf6 Rg8 19. Rad1 Qxf3 20. Rxe7+ Nxe7 21. Qxd7+ Kxd7 ( 21... Kf8 22. Qxe7# ) 22. Bf5+ { double check } Ke8 ( 22... Kc6 23. Bd7# ) 23. Bd7+ Kf8 ( 23... Kd8 24. Bxe7# ) 24. Bxe7# 1-0";
+        pgnv = PGNV.pgnEdit("board2", {pgn: pgn, layout: 'lichess', boardSize: '400px'});
+    }
+};
+
 export default examples
