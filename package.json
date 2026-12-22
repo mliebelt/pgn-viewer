@@ -29,6 +29,7 @@
     "buildtsc": "tsc src/**/*.ts",
     "buildtypes": "tsc -p tsconfig.types.json && node ./bin/strip_css_imports.cjs",
     "gen_examples": "node ./bin/gen_examples.mjs",
+    "docs": "npm run build && node ./bin/build_docs.mjs",
     "prepare": "npm run build && npm test"
   },
   "dependencies": {

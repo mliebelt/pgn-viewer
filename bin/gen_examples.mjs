@@ -41,7 +41,13 @@ const gen_examples = function() {
         buf += '<div>' + ex.desc + '</div>' + "\n";
         buf += ex.html + "\n";
         buf += '<script>' + "\n";
-        buf += ex.jsStr + "\n";
+        // jsStr is the displayed source. Where it is shortened ("  ...  " in the PGN), run the real code jsFn instead.
+        // Otherwise keep jsStr: it runs on top level, which e.g. 1004 needs for the global PgnBaseDefaults.
+        if (ex.jsStr.indexOf('  ...  ') >= 0) {
+            buf += '(' + ex.jsFn.toString() + ')();' + "\n";
+        } else {
+            buf += ex.jsStr + "\n";
+        }
         buf += '</script>' + "\n";
         buf += '<script>prettyPrint();</script>' + "\n";
         buf += '</body>' + "\n";
