@@ -9,6 +9,8 @@ I don't do "releases" in Github any more, please use `npm pack @mliebelt/pgn-vie
 
 ### Added
 
+* Layout `lichess`: board top left, the moves as grid (one row per move pair, variations in a row of their own) top right, big buttons below the board. If the next move has alternatives, each possible next move gets a button of its own. The comments of the current move are shown below everything. Examples: `examples/configuration/layout/16_lichess-view.html` and `17_lichess-edit.html`.
+* `viewButtons`: the buttons shown in view and edit mode, e.g. `['first', 'prev', 'next']` (default for layout `lichess`; all buttons for the other layouts).
 * [#797](https://github.com/mliebelt/pgn-viewer/issues/797) `PGNV.version`: the version of pgn-viewer, also available with `import { version } from "@mliebelt/pgn-viewer"`. The Configurator shows it.
 
 ## 1.8.3 2026-12-17

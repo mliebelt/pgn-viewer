@@ -153,6 +153,274 @@
     grid-column: 1 / 2;
 }
 
+/* layout lichess: board top left, moves (as grid) top right, buttons and alternatives below the board, comments below all.
+   Rows: 1 games, 2 error, 3 board, 4 buttons, 5 alternatives (or hints), 6 comments, 7 edit area. See lichessGrid in pgnv.ts */
+.pgnvjs.layout-lichess {
+    display: grid;
+    grid-template-columns: auto auto;
+    grid-template-rows: 0 auto auto auto auto auto auto;
+}
+
+.pgnvjs.layout-lichess .games,
+.pgnvjs.layout-lichess .error {
+    grid-column: 1 / 3;
+}
+
+.pgnvjs.layout-lichess .games {
+    grid-row: 1 / 2;
+}
+
+.pgnvjs.layout-lichess .error {
+    grid-row: 2 / 3;
+}
+
+.pgnvjs.layout-lichess .outerBoard {
+    grid-column: 1 / 2;
+    grid-row: 3 / 4;
+}
+
+.pgnvjs.layout-lichess .buttons {
+    grid-column: 1 / 2;
+    grid-row: 4 / 5;
+}
+
+.pgnvjs.layout-lichess .variationButtons,
+.pgnvjs.layout-lichess .hints {
+    grid-column: 1 / 2;
+    grid-row: 5 / 6;
+}
+
+/* The moves take the height of board, buttons and alternatives, and scroll. `contain: size` keeps a long game
+   from making the rows higher. */
+.pgnvjs.layout-lichess .moves {
+    grid-column: 2 / 3;
+    grid-row: 3 / 6;
+    contain: size;
+    min-height: 0;
+    overflow-y: auto;
+    border: 1px solid var(--gray-300);
+    border-left: none;
+}
+
+.pgnvjs.layout-lichess .commentsPanel {
+    grid-column: 1 / 3;
+    grid-row: 6 / 7;
+}
+
+.pgnvjs.layout-lichess .edit {
+    grid-column: 1 / 3;
+    grid-row: 7 / 8;
+}
+
+/* Big buttons: they share the width of the board */
+.pgnvjs.layout-lichess div.buttons {
+    border: 1px solid var(--gray-300);
+    border-top: none;
+}
+
+.pgnvjs.layout-lichess div.buttons > .pgnvbutton {
+    flex: 1 1 0;
+    text-align: center;
+    margin: 0;
+    padding: 0.3em 0;
+    border: none;
+    border-right: 1px solid var(--gray-300);
+    border-radius: 0;
+    background-color: var(--gray-100);
+}
+
+.pgnvjs.layout-lichess div.buttons > .pgnvbutton:last-of-type {
+    border-right: none;
+}
+
+.pgnvjs.layout-lichess div.buttons > .pgnvbutton:hover {
+    border: none;
+    border-right: 1px solid var(--gray-300);
+    background-color: var(--gray-200);
+    color: var(--gray-800);
+}
+
+.pgnvjs.layout-lichess div.buttons > .pgnvbutton.gray,
+.pgnvjs.layout-lichess div.buttons > .pgnvbutton.gray:hover {
+    border: none;
+    border-right: 1px solid var(--gray-300);
+    background-color: var(--gray-100);
+    color: var(--gray-600);
+}
+
+/* The possible next moves, if there are alternatives: one button each, the main line first */
+.pgnvjs.layout-lichess .variationButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.3rem;
+    -webkit-user-select: none;
+    user-select: none;
+}
+
+.pgnvjs.layout-lichess .variationButtons:not(:empty) {
+    padding: 0.3rem 0;
+}
+
+.pgnvjs.layout-lichess .variationButtons > .pgnvbutton {
+    flex: 1 1 auto;
+    text-align: center;
+    padding: 0.35em 0.6em;
+    color: var(--gray-800);
+    background-color: var(--gray-100);
+    border: 1px solid var(--gray-300);
+    border-radius: 4px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.pgnvjs.layout-lichess .variationButtons > .pgnvbutton.mainline {
+    border-color: var(--gray-600);
+}
+
+.pgnvjs.layout-lichess .variationButtons > .pgnvbutton:hover {
+    background-color: var(--highlight);
+    border-color: var(--gray-700);
+}
+
+.pgnvjs.layout-lichess .variationButtons move-number {
+    font-weight: 400;
+    color: var(--gray-600);
+}
+
+.pgnvjs.layout-lichess .variationButtons nag::before {
+    content: attr(data-value);
+}
+
+.pgnvjs.layout-lichess .variationButtons nag.hideaddcontent::before {
+    content: "";
+}
+
+/* The comments of the current move */
+.pgnvjs.layout-lichess .commentsPanel {
+    padding: 0.5em 0.75em;
+    margin-top: 0.3rem;
+    border-left: 3px solid var(--gray-400);
+    background-color: var(--gray-100);
+    color: var(--gray-800);
+    line-height: 1.4;
+    white-space: pre-wrap;
+}
+
+.pgnvjs.layout-lichess .commentsPanel.empty {
+    display: none;
+}
+
+.pgnvjs.layout-lichess .commentsPanel p {
+    margin: 0;
+}
+
+.pgnvjs.layout-lichess .commentsPanel p + p {
+    margin-top: 0.4em;
+}
+
+/* The moves as grid: number, white, black. One row per move pair. */
+.pgnvjs .moves.lichess {
+    display: grid;
+    grid-template-columns: minmax(2.5em, max-content) 1fr 1fr;
+    align-content: start;
+}
+
+.pgnvjs .moves.lichess > move-number {
+    margin-right: 0;
+    padding: 0.25em 0.5em;
+    text-align: center;
+    font-weight: 400;
+    color: var(--gray-600);
+    background-color: var(--gray-100);
+    border-right: 1px solid var(--gray-300);
+}
+
+.pgnvjs .moves.lichess > move,
+.pgnvjs .moves.lichess > .filler {
+    padding: 0.25em 0.6em;
+    cursor: pointer;
+}
+
+.pgnvjs .moves.lichess > .filler {
+    cursor: default;
+    color: var(--gray-500);
+}
+
+.pgnvjs .moves.lichess > move:hover {
+    background-color: var(--gray-200);
+}
+
+.pgnvjs .moves.lichess > move:has(> san.yellow) {
+    background-color: var(--highlight);
+}
+
+.pgnvjs .moves.lichess > move san {
+    padding: 0;
+}
+
+.pgnvjs .moves.lichess > move san:hover {
+    background-color: transparent;
+}
+
+/* Moves with comments get a small marker, the comments are shown below the board */
+.pgnvjs .moves.lichess move.hasComment > san::after {
+    content: " \2022";
+    color: var(--gray-500);
+    font-weight: 400;
+}
+
+.pgnvjs .moves.lichess > .alternatives {
+    grid-column: 1 / -1;
+    padding: 0.3em 0.6em;
+    background-color: var(--gray-100);
+    border-top: 1px solid var(--gray-300);
+    border-bottom: 1px solid var(--gray-300);
+    font-weight: 400;
+    font-size: 90%;
+}
+
+.pgnvjs .moves.lichess .altLine {
+    white-space: normal;
+}
+
+.pgnvjs .moves.lichess .altLine + .altLine {
+    margin-top: 0.2em;
+}
+
+/* #416: a line may break after a move, but not between move number and move */
+.pgnvjs .moves.lichess .altLine move::after {
+    content: "\200B";
+}
+
+.pgnvjs .moves.lichess .alternatives move-number {
+    margin-right: 0.15em;
+    color: var(--gray-600);
+}
+
+.pgnvjs .moves.lichess .alternatives move {
+    cursor: pointer;
+}
+
+.pgnvjs .moves.lichess .alternatives move san {
+    padding: 0 0.15em;
+}
+
+.pgnvjs .moves.lichess .subVariation {
+    margin: 0 0.2em;
+    color: var(--gray-700);
+}
+
+.pgnvjs .moves.lichess .subVariation move {
+    font-size: 95%;
+}
+
+.pgnvjs .moves.lichess > .result {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 0.3em;
+}
+
 /* layout top / bottom */
 .pgnvjs.layout-top {
     display: grid;
