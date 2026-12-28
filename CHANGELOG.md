@@ -13,6 +13,12 @@ I don't do "releases" in Github any more, please use `npm pack @mliebelt/pgn-vie
 * `viewButtons`: the buttons shown in view and edit mode, e.g. `['first', 'prev', 'next']` (default for layout `lichess`; all buttons for the other layouts).
 * [#797](https://github.com/mliebelt/pgn-viewer/issues/797) `PGNV.version`: the version of pgn-viewer, also available with `import { version } from "@mliebelt/pgn-viewer"`. The Configurator shows it.
 
+### Fixed
+
+* Update `@mliebelt/pgn-reader` to 1.3.3 (with `pgn-parser` 1.6.0):
+  * NAGs and comments directly after a move are read in any order, like `e4 {comment} $1`. Before, reading the game failed.
+  * Lines that start with `%` are ignored (escape mechanism of the PGN specification), instead of failing to read the game.
+
 ## 1.8.3 2026-12-17
 
 ### Fixed
