@@ -5,7 +5,7 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 I don't do "releases" in Github any more, please use `npm pack @mliebelt/pgn-viewer@1.6.0` to get the "release" directly from NPM.
 
-## Unknown version
+## 1.9.0 2026-12-31
 
 ### Added
 
@@ -15,9 +15,13 @@ I don't do "releases" in Github any more, please use `npm pack @mliebelt/pgn-vie
 
 ### Fixed
 
-* Update `@mliebelt/pgn-reader` to 1.3.3 (with `pgn-parser` 1.6.0):
+* Update `@mliebelt/pgn-reader` to 1.4.0 (with `pgn-parser` 1.7.0 and `pgn-writer` 1.3.0):
   * NAGs and comments directly after a move are read in any order, like `e4 {comment} $1`. Before, reading the game failed.
   * Lines that start with `%` are ignored (escape mechanism of the PGN specification), instead of failing to read the game.
+  * Notation of the FIDE Laws of Chess is read: castling with zeros (`0-0`, `0-0-0`), `++` for checkmate, and `e.p.` after moves in long form. Before, reading the game failed. The moves are shown in correct SAN.
+  * The tags `Time` and `UTCTime` are read with a fraction of a second. Before, reading the game failed.
+  * The PGN of the edit mode keeps draw offers `(=)`, if they were in the PGN before. They are not shown in the move list yet ([#847](https://github.com/mliebelt/pgn-viewer/issues/847)).
+  * The PGN of the edit mode escapes double quotes and backslashes in tags, and does not lose tags with the value `0`.
 
 ## 1.8.3 2026-12-17
 
